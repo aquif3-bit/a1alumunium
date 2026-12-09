@@ -1,0 +1,19 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+dist-ssr/
+
+# Local CMS runtime storage & logs
+.cms-store/
+*.log
+npm-debug.log*
+
+# Standalone Vercel Drop archives (generated locally)
+A1-Aluminium-dist.zip
+A1-Aluminium-Project.zip
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
