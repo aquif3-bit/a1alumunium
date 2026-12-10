@@ -88,8 +88,8 @@ export function ProductsPage({
 
       <div className="mx-auto max-w-[1240px] px-4 sm:px-8 pt-8 space-y-6">
         {/* 5 Main Category Selector Cards */}
-        <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-          {categories.map((cat) => {
+        <div className="grid gap-2.5 sm:gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+          {categories.map((cat, idx) => {
             const isSelected = cat.id === selectedCat?.id
             const itemCount = (cat.subCategories || []).reduce(
               (acc, s) => acc + (s.items?.length || 0),
@@ -104,7 +104,9 @@ export function ProductsPage({
                   onSubChange?.('all')
                   trackEvent('category', cat.shortLabel || cat.label)
                 }}
-                className={`rounded-2xl border p-4 text-left transition cursor-pointer flex flex-col justify-between ${
+                className={`${
+                  idx === 4 && categories.length === 5 ? 'col-span-2 sm:col-span-1' : ''
+                } rounded-2xl border p-3.5 sm:p-4 text-left transition cursor-pointer flex flex-col justify-between ${
                   isSelected
                     ? 'border-[#111111] bg-[#111111] text-white shadow-md'
                     : 'border-black/10 bg-white text-[#111111] hover:border-[#e44620]'
