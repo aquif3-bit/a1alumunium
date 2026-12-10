@@ -28,7 +28,15 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
   const founder = b.founder || {}
   const gallery = cms.movingGallery || []
   const categories = cms.categories || []
-  const [expandedCatId, setExpandedCatId] = useState('profile')
+  const layout = b.layout || {}
+  const aboutPoints = b.aboutPoints || [
+    '60 Casement & 55/80/90 Sliding uPVC Series',
+    'Exterior & 3D Designer ACP Panels (from ₹55/sq.ft)',
+    'Velfit, Shailesh & Euroking Genuine Hardware',
+    'Single & Double Head CNC Welding Machines',
+  ]
+  const certifications = b.certifications || []
+  const [expandedCatId, setExpandedCatId] = useState(categories[0]?.id || 'profile')
 
   const expandedCategory =
     categories.find((c) => c.id === expandedCatId && c.hasSplit !== false) || null
@@ -122,21 +130,43 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
           <div className="lg:col-span-6 space-y-2.5 sm:space-y-3">
             <div className="flex items-center justify-between px-1">
               <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#5b5b58]">
-                5 Product Categories
+                {categories.length} Product Categories
               </span>
               <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[#e44620]">
                 Tap Any Tab
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 sm:gap-2.5">
+            <div
+              className={
+                layout.heroTabCols === 'grid-2'
+                  ? 'grid grid-cols-2 gap-2.5'
+                  : layout.heroTabCols === 'grid-3'
+                  ? 'grid grid-cols-2 sm:grid-cols-3 gap-2.5'
+                  : layout.heroTabCols === 'list-1'
+                  ? 'grid grid-cols-1 gap-2'
+                  : 'grid grid-cols-2 sm:grid-cols-6 gap-2 sm:gap-2.5'
+              }
+            >
               {categories.map((cat, idx) => {
                 const isSplit = cat.hasSplit !== false
                 const isActive = isSplit && expandedCatId === cat.id
+                const isLastOdd =
+                  categories.length % 2 === 1 && idx === categories.length - 1
                 const spanClass =
-                  idx < 2
+                  layout.heroTabCols === 'grid-2'
+                    ? isLastOdd
+                      ? 'col-span-2'
+                      : 'col-span-1'
+                    : layout.heroTabCols === 'grid-3'
+                    ? isLastOdd
+                      ? 'col-span-2 sm:col-span-1'
+                      : 'col-span-1'
+                    : layout.heroTabCols === 'list-1'
+                    ? 'col-span-1'
+                    : idx < 2
                     ? 'col-span-1 sm:col-span-3'
-                    : idx === 4
+                    : isLastOdd
                     ? 'col-span-2 sm:col-span-2'
                     : 'col-span-1 sm:col-span-2'
 
@@ -373,13 +403,8 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
               {b.aboutSummary}
             </p>
             <div className="grid sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm font-medium text-[#111111]">
-              {[
-                '60 Casement & 55/80/90 Sliding uPVC Series',
-                'Exterior & 3D Designer ACP Panels (from ₹55/sq.ft)',
-                'Velfit, Shailesh & Euroking Genuine Hardware',
-                'Single & Double Head CNC Welding Machines',
-              ].map((pt) => (
-                <div key={pt} className="flex items-start gap-2">
+              {aboutPoints.map((pt, pIdx) => (
+                <div key={`${pIdx}-${pt}`} className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-[#16794c] shrink-0 mt-0.5" />
                   <span>{pt}</span>
                 </div>
@@ -437,29 +462,18 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
             </button>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-3">
-            {[
-              {
-                title: `${b.isoStandard} Quality Management`,
-                code: `Cert No: ${b.isoCertNo}`,
-                desc: 'UKcert certified manufacturer, importer, exporter & supplier of uPVC windows, aluminium sections & ACP.',
-                img: '/assets/certificates/iso-9001-2015-cert.jpg',
-              },
-              {
-                title: `Registered Trademark (${b.brandName})`,
-                code: `TM No: ${b.trademarkNo}`,
-                desc: 'Government of India Trade Marks Registry protection under Class 06 aluminium sections & hardware.',
-                img: '/assets/certificates/trademark-cert.jpg',
-              },
-              {
-                title: 'Importer-Exporter Code (IEC)',
-                code: `IEC Code: ${b.iecCode}`,
-                desc: 'Ministry of Commerce & Industry registered global import-export authorization.',
-                img: '/assets/certificates/iec-export-cert.jpg',
-              },
-            ].map((cert) => (
+          <div
+            className={`grid gap-5 ${
+              layout.certCols === 2
+                ? 'sm:grid-cols-2'
+                : layout.certCols === 4
+                ? 'sm:grid-cols-2 lg:grid-cols-4'
+                : 'sm:grid-cols-3'
+            }`}
+          >
+            {certifications.map((cert) => (
               <button
-                key={cert.title}
+                key={cert.id || cert.title}
                 type="button"
                 onClick={() =>
                   onOpenMedia?.({
@@ -527,8 +541,16 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
             </div>
           </div>
 
-          {/* Right Side Two Feature Cards ("राइट साइड दो कर सकते हैं") */}
-          <div className="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+          {/* Right Side Dynamic Highlight Columns */}
+          <div
+            className={`lg:col-span-6 grid gap-4 ${
+              layout.founderCols === 1
+                ? 'grid-cols-1'
+                : layout.founderCols === 3
+                ? 'sm:grid-cols-3'
+                : 'sm:grid-cols-2'
+            }`}
+          >
             {(founder.highlights || []).map((card, i) => (
               <div
                 key={card.title}

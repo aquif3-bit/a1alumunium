@@ -6,6 +6,49 @@ export const BUSINESS = {
   heroSubheadline: 'Architectural uPVC Profiles, Windows, Precision Hardware, Exterior & Interior ACP Panels, and CNC Fabrication Machines.',
   aboutSummary:
     'M/S A-One Aluminium & Fabrication (A-1 Almino™) is an ISO 9001:2015 certified manufacturer, importer, exporter, and trusted supplier of uPVC & Aluminium profiles, casement & sliding window systems, architectural hardware, exterior & interior ACP panels, galvanized steel cores, and automated CNC fabrication machinery in Bariatu, Ranchi.',
+  navTabs: [
+    { id: 'home', label: 'Home', page: 'home' },
+    { id: 'products', label: 'Products', page: 'products' },
+    { id: 'contact', label: 'Contact Us', page: 'contact' },
+  ],
+  layout: {
+    productsCols: 3,
+    heroTabCols: 'bento-5',
+    certCols: 3,
+    founderCols: 2,
+    showProductPrice: true,
+    showProductCode: true,
+    showProductSpec: true,
+  },
+  aboutPoints: [
+    '60 Casement & 55/80/90 Sliding uPVC Series',
+    'Exterior & 3D Designer ACP Panels (from ₹55/sq.ft)',
+    'Velfit, Shailesh & Euroking Genuine Hardware',
+    'Single & Double Head CNC Welding Machines',
+  ],
+  certifications: [
+    {
+      id: 'cert-iso',
+      title: 'ISO 9001:2015 Quality Management',
+      code: 'Cert No: UQ - 2025121708',
+      desc: 'UKcert certified manufacturer, importer, exporter & supplier of uPVC windows, aluminium sections & ACP.',
+      img: '/assets/certificates/iso-9001-2015-cert.jpg',
+    },
+    {
+      id: 'cert-tm',
+      title: 'Registered Trademark (A-1 Almino™)',
+      code: 'TM No: 5712189 (Class 06)',
+      desc: 'Government of India Trade Marks Registry protection under Class 06 aluminium sections & hardware.',
+      img: '/assets/certificates/trademark-cert.jpg',
+    },
+    {
+      id: 'cert-iec',
+      title: 'Importer-Exporter Code (IEC)',
+      code: 'IEC Code: BFPPK0544G',
+      desc: 'Ministry of Commerce & Industry registered global import-export authorization.',
+      img: '/assets/certificates/iec-export-cert.jpg',
+    },
+  ],
   founder: {
     name: 'Mohammad Moinul Khairi',
     role: 'Founder & Proprietor · M/S A-One Aluminium & Fabrication',

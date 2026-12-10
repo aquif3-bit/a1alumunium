@@ -15,6 +15,7 @@ export function ProductsPage({
 }) {
   const { cms, trackEvent } = useCms()
   const b = cms.business
+  const layout = b.layout || {}
   const categories = cms.categories || []
   const [search, setSearch] = useState('')
 
@@ -243,7 +244,15 @@ export function ProductsPage({
                 No matching items found in this sub-category.
               </div>
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div
+                className={`grid gap-4 ${
+                  layout.productsCols === 2
+                    ? 'sm:grid-cols-2'
+                    : layout.productsCols === 4
+                    ? 'sm:grid-cols-2 lg:grid-cols-4'
+                    : 'sm:grid-cols-2 lg:grid-cols-3'
+                }`}
+              >
                 {sub.items.map((item) => {
                   const isHighlighted = highlightedCode === item.code
                   return (
@@ -276,9 +285,11 @@ export function ProductsPage({
                           loading="lazy"
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 font-mono-tech text-[10px] font-bold text-[#111111] shadow-xs">
-                          {item.code}
-                        </span>
+                        {layout.showProductCode !== false && (
+                          <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 font-mono-tech text-[10px] font-bold text-[#111111] shadow-xs">
+                            {item.code}
+                          </span>
+                        )}
                         <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111111] shadow-xs">
                           {item.video ? (
                             <Play className="h-3.5 w-3.5 fill-current text-[#e44620]" />
@@ -293,15 +304,21 @@ export function ProductsPage({
                           <h4 className="font-display text-base sm:text-lg font-bold text-[#111111] leading-snug">
                             {item.name}
                           </h4>
-                          <p className="text-xs text-[#5b5b58] mt-1.5 leading-relaxed">
-                            {item.spec}
-                          </p>
+                          {layout.showProductSpec !== false && (
+                            <p className="text-xs text-[#5b5b58] mt-1.5 leading-relaxed">
+                              {item.spec}
+                            </p>
+                          )}
                         </div>
 
                         <div className="flex items-center justify-between border-t border-black/10 pt-3">
-                          <span className="font-display text-base font-bold text-[#e44620]">
-                            {item.price}
-                          </span>
+                          {layout.showProductPrice !== false ? (
+                            <span className="font-display text-base font-bold text-[#e44620]">
+                              {item.price}
+                            </span>
+                          ) : (
+                            <span className="text-xs font-semibold text-[#5b5b58]">Inquire</span>
+                          )}
                           <a
                             href={getWhatsAppUrl(`${item.name} (${item.code})`, b)}
                             target="_blank"

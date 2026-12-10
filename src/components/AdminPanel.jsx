@@ -7,6 +7,7 @@ import {
   Bot,
   Building2,
   CheckCircle2,
+  Columns3,
   Download,
   FileSpreadsheet,
   FolderPlus,
@@ -26,11 +27,12 @@ import { useCms } from '../context/CmsContext'
 import { AdminAnalytics } from './AdminAnalytics'
 
 const TABS = [
-  { id: 'insights', label: 'Visitor Insights', icon: BarChart3 },
-  { id: 'business', label: 'Business & Founder', icon: Building2 },
+  { id: 'layout', label: 'Tabs & Columns', icon: Columns3 },
   { id: 'catalog', label: 'Categories & Products', icon: Package },
+  { id: 'business', label: 'Business & Founder', icon: Building2 },
   { id: 'photos', label: 'Gallery & ZIP Upload', icon: ImagePlus },
   { id: 'ai', label: 'A1 AI & FAQ', icon: Bot },
+  { id: 'insights', label: 'Visitor Insights', icon: BarChart3 },
   { id: 'backup', label: 'Export & Password', icon: Shield },
 ]
 
@@ -58,7 +60,7 @@ export function AdminPanel({ onExitAdmin }) {
   const [authError, setAuthError] = useState('')
   const [loggingIn, setLoggingIn] = useState(false)
 
-  const [tab, setTab] = useState('insights')
+  const [tab, setTab] = useState('layout')
   const [draft, setDraft] = useState(() => JSON.parse(JSON.stringify(cms)))
   const [saveNotice, setSaveNotice] = useState('')
 
@@ -584,6 +586,397 @@ export function AdminPanel({ onExitAdmin }) {
       )}
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 py-7">
+        {/* ================= TAB 0: TABS & COLUMNS DESIGNER ================= */}
+        {tab === 'layout' && (
+          <div className="space-y-6">
+            {/* Grid Columns & Visible Fields */}
+            <div className="rounded-2xl border border-[#e4e2dd] bg-white p-6 space-y-5">
+              <div>
+                <h3 className="font-display text-xl font-extrabold text-[#111111]">
+                  Column Counts &amp; Grid Layout Controls
+                </h3>
+                <p className="text-xs text-[#666660] mt-0.5">
+                  Adjust how many columns appear on Desktop &amp; Tablet, or toggle which product fields show on cards.
+                </p>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div>
+                  <label className="block text-[11px] font-bold uppercase text-[#666660] mb-1">
+                    Home Hero 5-Tab Layout
+                  </label>
+                  <select
+                    value={draft.business.layout?.heroTabCols || 'bento-5'}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        business: {
+                          ...draft.business,
+                          layout: { ...(draft.business.layout || {}), heroTabCols: e.target.value },
+                        },
+                      })
+                    }
+                    className="w-full rounded-xl border border-[#e4e2dd] bg-[#fafaf9] px-3 py-2.5 text-xs font-bold"
+                  >
+                    <option value="bento-5">2 Top + 3 Bottom Tabs (Default)</option>
+                    <option value="grid-2">2 Equal Columns</option>
+                    <option value="grid-3">3 Equal Columns</option>
+                    <option value="list-1">1 Vertical List Column</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold uppercase text-[#666660] mb-1">
+                    Products Page Grid Columns
+                  </label>
+                  <select
+                    value={draft.business.layout?.productsCols || 3}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        business: {
+                          ...draft.business,
+                          layout: {
+                            ...(draft.business.layout || {}),
+                            productsCols: Number(e.target.value),
+                          },
+                        },
+                      })
+                    }
+                    className="w-full rounded-xl border border-[#e4e2dd] bg-[#fafaf9] px-3 py-2.5 text-xs font-bold"
+                  >
+                    <option value={2}>2 Columns</option>
+                    <option value={3}>3 Columns (Default)</option>
+                    <option value={4}>4 Columns</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold uppercase text-[#666660] mb-1">
+                    Certificates Row Columns
+                  </label>
+                  <select
+                    value={draft.business.layout?.certCols || 3}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        business: {
+                          ...draft.business,
+                          layout: {
+                            ...(draft.business.layout || {}),
+                            certCols: Number(e.target.value),
+                          },
+                        },
+                      })
+                    }
+                    className="w-full rounded-xl border border-[#e4e2dd] bg-[#fafaf9] px-3 py-2.5 text-xs font-bold"
+                  >
+                    <option value={2}>2 Columns</option>
+                    <option value={3}>3 Columns (Default)</option>
+                    <option value={4}>4 Columns</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold uppercase text-[#666660] mb-1">
+                    Owner Right Cards Columns
+                  </label>
+                  <select
+                    value={draft.business.layout?.founderCols || 2}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        business: {
+                          ...draft.business,
+                          layout: {
+                            ...(draft.business.layout || {}),
+                            founderCols: Number(e.target.value),
+                          },
+                        },
+                      })
+                    }
+                    className="w-full rounded-xl border border-[#e4e2dd] bg-[#fafaf9] px-3 py-2.5 text-xs font-bold"
+                  >
+                    <option value={1}>1 Stacked Column</option>
+                    <option value={2}>2 Columns (Default)</option>
+                    <option value={3}>3 Columns</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-5 pt-2 border-t border-[#e4e2dd]">
+                {[
+                  { key: 'showProductCode', label: 'Show Code Tag on Product Cards' },
+                  { key: 'showProductSpec', label: 'Show Specifications Text Column' },
+                  { key: 'showProductPrice', label: 'Show Rate / Price Column' },
+                ].map((fld) => (
+                  <label
+                    key={fld.key}
+                    className="inline-flex items-center gap-2 text-xs font-bold text-[#111111] cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={draft.business.layout?.[fld.key] !== false}
+                      onChange={(e) =>
+                        setDraft({
+                          ...draft,
+                          business: {
+                            ...draft.business,
+                            layout: { ...(draft.business.layout || {}), [fld.key]: e.target.checked },
+                          },
+                        })
+                      }
+                      className="accent-[#16794c]"
+                    />
+                    {fld.label}
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* Header Top Navigation Tabs Add/Remove */}
+            <div className="rounded-2xl border border-[#e4e2dd] bg-white p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="font-display text-xl font-extrabold text-[#111111]">
+                    Top Header Navigation Tabs ({(draft.business.navTabs || []).length})
+                  </h3>
+                  <p className="text-xs text-[#666660]">
+                    Add, rename, or remove top navigation tabs (route to pages, specific categories, or external links).
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const navTabs = [...(draft.business.navTabs || [])]
+                    navTabs.push({
+                      id: `tab-${Date.now().toString(36).slice(-4)}`,
+                      label: 'New Tab',
+                      page: 'products',
+                      cat: draft.categories?.[0]?.id || 'profile',
+                      type: 'all',
+                    })
+                    setDraft({ ...draft, business: { ...draft.business, navTabs } })
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#16794c] px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Add Navigation Tab
+                </button>
+              </div>
+
+              <div className="space-y-2.5">
+                {(draft.business.navTabs || []).map((nt, idx) => (
+                  <div
+                    key={nt.id || idx}
+                    className="grid gap-3 sm:grid-cols-12 items-center rounded-xl border border-[#e4e2dd] bg-[#fafaf9] p-3"
+                  >
+                    <div className="sm:col-span-4">
+                      <label className="text-[10px] font-bold uppercase text-[#666660] block mb-0.5">
+                        Tab Label
+                      </label>
+                      <input
+                        value={nt.label}
+                        onChange={(e) => {
+                          const navTabs = [...(draft.business.navTabs || [])]
+                          navTabs[idx] = { ...navTabs[idx], label: e.target.value }
+                          setDraft({ ...draft, business: { ...draft.business, navTabs } })
+                        }}
+                        className="w-full rounded-lg border border-[#e4e2dd] bg-white px-3 py-1.5 text-xs font-bold"
+                      />
+                    </div>
+                    <div className="sm:col-span-3">
+                      <label className="text-[10px] font-bold uppercase text-[#666660] block mb-0.5">
+                        Target Page
+                      </label>
+                      <select
+                        value={nt.page || 'home'}
+                        onChange={(e) => {
+                          const navTabs = [...(draft.business.navTabs || [])]
+                          navTabs[idx] = { ...navTabs[idx], page: e.target.value }
+                          setDraft({ ...draft, business: { ...draft.business, navTabs } })
+                        }}
+                        className="w-full rounded-lg border border-[#e4e2dd] bg-white px-3 py-1.5 text-xs font-semibold"
+                      >
+                        <option value="home">Home</option>
+                        <option value="products">Products</option>
+                        <option value="contact">Contact Us</option>
+                      </select>
+                    </div>
+                    <div className="sm:col-span-4">
+                      <label className="text-[10px] font-bold uppercase text-[#666660] block mb-0.5">
+                        Category Shortcut (if Products)
+                      </label>
+                      <select
+                        value={nt.cat || ''}
+                        onChange={(e) => {
+                          const navTabs = [...(draft.business.navTabs || [])]
+                          navTabs[idx] = { ...navTabs[idx], cat: e.target.value || undefined }
+                          setDraft({ ...draft, business: { ...draft.business, navTabs } })
+                        }}
+                        disabled={nt.page !== 'products'}
+                        className="w-full rounded-lg border border-[#e4e2dd] bg-white px-3 py-1.5 text-xs disabled:opacity-50"
+                      >
+                        <option value="">All Categories (Default)</option>
+                        {(draft.categories || []).map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.shortLabel || c.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="sm:col-span-1 flex justify-end">
+                      {(draft.business.navTabs || []).length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const navTabs = (draft.business.navTabs || []).filter((_, j) => j !== idx)
+                            setDraft({ ...draft, business: { ...draft.business, navTabs } })
+                          }}
+                          className="rounded-lg p-2 text-red-600 hover:bg-red-50 cursor-pointer"
+                          title="Remove Tab"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* About Us Bullet Columns + Certifications Columns */}
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-[#e4e2dd] bg-white p-6 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-lg font-extrabold text-[#111111]">
+                    About Us Highlight Points
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const aboutPoints = [...(draft.business.aboutPoints || []), 'New Capability Highlight']
+                      setDraft({ ...draft, business: { ...draft.business, aboutPoints } })
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#111111] px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    Add Column Point
+                  </button>
+                </div>
+                <div className="space-y-2">
+                  {(draft.business.aboutPoints || []).map((pt, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <input
+                        value={pt}
+                        onChange={(e) => {
+                          const aboutPoints = [...(draft.business.aboutPoints || [])]
+                          aboutPoints[idx] = e.target.value
+                          setDraft({ ...draft, business: { ...draft.business, aboutPoints } })
+                        }}
+                        className="flex-1 rounded-lg border border-[#e4e2dd] bg-[#fafaf9] px-3 py-2 text-xs"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const aboutPoints = (draft.business.aboutPoints || []).filter((_, j) => j !== idx)
+                          setDraft({ ...draft, business: { ...draft.business, aboutPoints } })
+                        }}
+                        className="p-2 text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#e4e2dd] bg-white p-6 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-lg font-extrabold text-[#111111]">
+                    Registration &amp; Certificate Columns
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const certifications = [
+                        ...(draft.business.certifications || []),
+                        {
+                          id: `cert-${Date.now()}`,
+                          title: 'New Certification',
+                          code: 'Reg No: ...',
+                          desc: 'Verification description.',
+                          img: '/assets/certificates/iso-9001-2015-cert.jpg',
+                        },
+                      ]
+                      setDraft({ ...draft, business: { ...draft.business, certifications } })
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#111111] px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    Add Card Column
+                  </button>
+                </div>
+                <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                  {(draft.business.certifications || []).map((cert, idx) => (
+                    <div
+                      key={cert.id || idx}
+                      className="rounded-xl border border-[#e4e2dd] bg-[#fafaf9] p-3 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <input
+                          value={cert.title}
+                          onChange={(e) => {
+                            const certifications = [...(draft.business.certifications || [])]
+                            certifications[idx] = { ...certifications[idx], title: e.target.value }
+                            setDraft({ ...draft, business: { ...draft.business, certifications } })
+                          }}
+                          placeholder="Title"
+                          className="flex-1 rounded-md border border-[#e4e2dd] bg-white px-2.5 py-1 text-xs font-bold"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const certifications = (draft.business.certifications || []).filter(
+                              (_, j) => j !== idx
+                            )
+                            setDraft({ ...draft, business: { ...draft.business, certifications } })
+                          }}
+                          className="text-red-600 p-1 cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          value={cert.code}
+                          onChange={(e) => {
+                            const certifications = [...(draft.business.certifications || [])]
+                            certifications[idx] = { ...certifications[idx], code: e.target.value }
+                            setDraft({ ...draft, business: { ...draft.business, certifications } })
+                          }}
+                          placeholder="Badge / Cert No"
+                          className="rounded-md border border-[#e4e2dd] bg-white px-2.5 py-1 text-[11px]"
+                        />
+                        <input
+                          value={cert.desc}
+                          onChange={(e) => {
+                            const certifications = [...(draft.business.certifications || [])]
+                            certifications[idx] = { ...certifications[idx], desc: e.target.value }
+                            setDraft({ ...draft, business: { ...draft.business, certifications } })
+                          }}
+                          placeholder="Short Description"
+                          className="rounded-md border border-[#e4e2dd] bg-white px-2.5 py-1 text-[11px]"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* ================= TAB 1: VISITOR INSIGHTS ================= */}
         {tab === 'insights' && <AdminAnalytics adminToken={token} />}
 
@@ -782,15 +1175,63 @@ export function AdminPanel({ onExitAdmin }) {
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2 pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#e4e2dd]">
+                <span className="text-xs font-bold text-[#666660] uppercase">
+                  Right-Side Highlight Columns ({(draft.business.founder?.highlights || []).length})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const highlights = [
+                      ...(draft.business.founder?.highlights || []),
+                      { title: 'New Highlight Column', desc: 'Details about enterprise or experience.' },
+                    ]
+                    setDraft({
+                      ...draft,
+                      business: {
+                        ...draft.business,
+                        founder: { ...(draft.business.founder || {}), highlights },
+                      },
+                    })
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full bg-[#111111] px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Add Card Column
+                </button>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2 pt-1">
                 {(draft.business.founder?.highlights || []).map((hl, idx) => (
                   <div
                     key={idx}
                     className="rounded-xl border border-[#e4e2dd] bg-[#fafaf9] p-4 space-y-2"
                   >
-                    <label className="block text-[10px] font-bold uppercase text-[#666660]">
-                      Right-Side Card #{idx + 1} Heading
-                    </label>
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="block text-[10px] font-bold uppercase text-[#666660]">
+                        Right-Side Card #{idx + 1} Heading
+                      </label>
+                      {(draft.business.founder?.highlights || []).length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const highlights = (draft.business.founder?.highlights || []).filter(
+                              (_, j) => j !== idx
+                            )
+                            setDraft({
+                              ...draft,
+                              business: {
+                                ...draft.business,
+                                founder: { ...(draft.business.founder || {}), highlights },
+                              },
+                            })
+                          }}
+                          className="text-red-600 p-1 hover:bg-red-50 rounded cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
                     <input
                       value={hl.title}
                       onChange={(e) => {
@@ -1234,7 +1675,7 @@ export function AdminPanel({ onExitAdmin }) {
                         className="w-full rounded-xl border border-[#e4e2dd] bg-[#fafaf9] px-3 py-2 text-xs"
                       />
                     </div>
-                    <div className="sm:col-span-3">
+                    <div className="sm:col-span-2">
                       <label className="block text-[10px] font-bold uppercase text-[#666660] mb-1">
                         Category Description
                       </label>
@@ -1247,6 +1688,21 @@ export function AdminPanel({ onExitAdmin }) {
                         }}
                         className="w-full rounded-xl border border-[#e4e2dd] bg-[#fafaf9] px-3 py-2 text-xs"
                       />
+                    </div>
+                    <div className="flex items-end pb-1">
+                      <label className="inline-flex items-center gap-2 text-xs font-bold text-[#111111] cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={activeCategory.hasSplit !== false}
+                          onChange={(e) => {
+                            const cats = [...draft.categories]
+                            cats[activeCatIdx] = { ...cats[activeCatIdx], hasSplit: e.target.checked }
+                            setDraft({ ...draft, categories: cats })
+                          }}
+                          className="accent-[#e44620]"
+                        />
+                        Split into uPVC &amp; Aluminium Slider Tabs
+                      </label>
                     </div>
                   </div>
 
@@ -1303,6 +1759,22 @@ export function AdminPanel({ onExitAdmin }) {
                           }}
                           className="flex-1 rounded-lg border border-transparent hover:border-[#e4e2dd] focus:border-[#111111] bg-transparent px-2 py-1 text-sm font-extrabold text-[#111111]"
                         />
+                        <select
+                          value={sub.type || 'upvc'}
+                          onChange={(e) => {
+                            const cats = [...draft.categories]
+                            const subs = [...cats[activeCatIdx].subCategories]
+                            subs[subIdx] = { ...subs[subIdx], type: e.target.value }
+                            cats[activeCatIdx] = { ...cats[activeCatIdx], subCategories: subs }
+                            setDraft({ ...draft, categories: cats })
+                          }}
+                          className="rounded-lg border border-[#e4e2dd] bg-[#fafaf9] px-2.5 py-1 text-[11px] font-bold text-[#111111]"
+                          title="Material Track"
+                        >
+                          <option value="upvc">uPVC Track</option>
+                          <option value="aluminium">Aluminium Track</option>
+                          <option value="machines">Direct / Tools</option>
+                        </select>
                       </div>
 
                       <div className="flex items-center gap-2">

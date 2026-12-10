@@ -2,20 +2,25 @@ import { useState } from 'react'
 import { Download, Menu, X } from 'lucide-react'
 import { useCms } from '../context/CmsContext'
 
-const PAGES = [
-  { id: 'home', label: 'Home' },
-  { id: 'products', label: 'Products' },
-  { id: 'contact', label: 'Contact Us' },
+const DEFAULT_PAGES = [
+  { id: 'home', label: 'Home', page: 'home' },
+  { id: 'products', label: 'Products', page: 'products' },
+  { id: 'contact', label: 'Contact Us', page: 'contact' },
 ]
 
 export function Navbar({ currentPage, onNavigatePage }) {
   const { cms, trackEvent } = useCms()
   const b = cms.business
+  const navTabs = b.navTabs?.length ? b.navTabs : DEFAULT_PAGES
   const [mobileOpen, setMobileOpen] = useState(false)
 
-  const go = (pageId) => {
+  const handleTabClick = (tab) => {
     setMobileOpen(false)
-    onNavigatePage?.(pageId)
+    if (tab.externalUrl) {
+      window.open(tab.externalUrl, '_blank', 'noreferrer')
+      return
+    }
+    onNavigatePage?.(tab.page || 'home', tab.cat ? { cat: tab.cat, type: tab.type || 'all' } : {})
   }
 
   return (
@@ -24,7 +29,7 @@ export function Navbar({ currentPage, onNavigatePage }) {
         {/* Brand Emblem & Name */}
         <button
           type="button"
-          onClick={() => go('home')}
+          onClick={() => handleTabClick({ page: 'home' })}
           className="flex items-center gap-2 sm:gap-3 text-left group min-w-0 flex-1 md:flex-initial md:shrink-0"
         >
           <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-[#fafaf9] p-1 shadow-xs transition-transform group-hover:scale-105">
@@ -46,13 +51,13 @@ export function Navbar({ currentPage, onNavigatePage }) {
 
         {/* Desktop Multi-Page Navigation */}
         <nav className="hidden md:flex items-center gap-1.5 rounded-full border border-black/10 bg-[#f3f2ef] p-1">
-          {PAGES.map((p) => {
-            const active = currentPage === p.id
+          {navTabs.map((p) => {
+            const active = !p.cat && currentPage === (p.page || p.id)
             return (
               <button
                 key={p.id}
                 type="button"
-                onClick={() => go(p.id)}
+                onClick={() => handleTabClick(p)}
                 className={`rounded-full px-5 py-2 text-xs font-bold uppercase tracking-[0.12em] transition ${
                   active
                     ? 'bg-[#111111] text-white shadow-xs'
@@ -92,13 +97,13 @@ export function Navbar({ currentPage, onNavigatePage }) {
       {/* Clean Mobile Page Switcher */}
       {mobileOpen && (
         <div className="md:hidden border-t border-black/10 bg-white px-4 py-4 space-y-2 shadow-lg">
-          {PAGES.map((p) => {
-            const active = currentPage === p.id
+          {navTabs.map((p) => {
+            const active = !p.cat && currentPage === (p.page || p.id)
             return (
               <button
                 key={p.id}
                 type="button"
-                onClick={() => go(p.id)}
+                onClick={() => handleTabClick(p)}
                 className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-bold uppercase tracking-wider ${
                   active ? 'bg-[#111111] text-white' : 'bg-[#f3f2ef] text-[#111111]'
                 }`}
