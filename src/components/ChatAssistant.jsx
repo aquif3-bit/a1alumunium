@@ -144,25 +144,37 @@ export function ChatAssistant({ onNavigate }) {
       }
     }
 
-    // Category match (uPVC / Aluminium / custom)
+    // Category match (Profile, Windows, Hardware, ACP, Machines + material track uPVC/Aluminium)
+    const matTrack = q.includes('upvc') ? 'upvc' : q.includes('alu') ? 'aluminium' : 'all'
     const matchedCat = categories.find(
       (cat) =>
         q.includes(cat.id.toLowerCase()) ||
         q.includes((cat.shortLabel || cat.label).toLowerCase()) ||
-        (cat.id === 'aluminium' && (q.includes('acp') || q.includes('55') || q.includes('alu'))) ||
-        (cat.id === 'upvc' && (q.includes('machine') || q.includes('welder') || q.includes('casement') || q.includes('sliding')))
+        (cat.id === 'acp' && (q.includes('acp') || q.includes('55') || q.includes('cladding'))) ||
+        (cat.id === 'machines' && (q.includes('machine') || q.includes('welder') || q.includes('tool'))) ||
+        (cat.id === 'windows' && (q.includes('window') || q.includes('casement') || q.includes('patio'))) ||
+        (cat.id === 'hardware' && (q.includes('hardware') || q.includes('lock') || q.includes('roller') || q.includes('silicone'))) ||
+        (cat.id === 'profile' && (q.includes('profile') || q.includes('upvc') || q.includes('alu')))
     )
     if (matchedCat) {
-      const catItems = (matchedCat.subCategories || []).flatMap((s) => s.items || [])
+      const targetSubs =
+        matTrack !== 'all' && matchedCat.hasSplit !== false
+          ? (matchedCat.subCategories || []).filter((s) => s.type === matTrack)
+          : matchedCat.subCategories || []
+      const subsToUse = targetSubs.length ? targetSubs : matchedCat.subCategories || []
+      const catItems = subsToUse.flatMap((s) => s.items || [])
       return {
-        text: `${matchedCat.label}:\n${matchedCat.subtitle}\n\nSub-Categories:\n• ${(matchedCat.subCategories || [])
+        text: `${matchedCat.label}${matTrack !== 'all' ? ` (${matTrack.toUpperCase()})` : ''}:\n${matchedCat.subtitle}\n\nSub-Categories:\n• ${subsToUse
           .map((s) => s.label)
-          .join('\n• ')}\n\nTap any product photo below or open Products to explore all specs:`,
+          .join('\n• ')}\n\nTap any photo below or open this category directly:`,
         photos: catItems.slice(0, 5),
         pageTarget: {
-          label: `Open ${matchedCat.shortLabel || matchedCat.label} Page`,
+          label: `Open ${matchedCat.shortLabel || matchedCat.label}${
+            matTrack !== 'all' ? ` · ${matTrack.toUpperCase()}` : ''
+          }`,
           page: 'products',
           categoryId: matchedCat.id,
+          materialType: matchedCat.hasSplit !== false ? matTrack : 'all',
           subId: 'all',
         },
         showSelector: true,

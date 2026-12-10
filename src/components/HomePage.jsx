@@ -27,6 +27,22 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
   const b = cms.business
   const founder = b.founder || {}
   const gallery = cms.movingGallery || []
+  const categories = cms.categories || []
+  const [expandedCatId, setExpandedCatId] = useState('profile')
+
+  const expandedCategory =
+    categories.find((c) => c.id === expandedCatId && c.hasSplit !== false) || null
+
+  const mapGalleryToTarget = (catText = '') => {
+    const low = catText.toLowerCase()
+    const mat = low.includes('upvc') ? 'upvc' : low.includes('alum') ? 'aluminium' : 'all'
+    if (low.includes('machine')) return { catId: 'machines', type: 'all' }
+    if (low.includes('acp')) return { catId: 'acp', type: mat }
+    if (low.includes('hardware')) return { catId: 'hardware', type: mat }
+    if (low.includes('window')) return { catId: 'windows', type: mat }
+    if (low.includes('profile')) return { catId: 'profile', type: mat }
+    return { catId: mat === 'aluminium' ? 'acp' : 'profile', type: mat }
+  }
 
   // Auto-shuffle spotlight order gently every 6.5s so products feel alive & dynamic
   const [shuffled, setShuffled] = useState(gallery)
@@ -53,8 +69,8 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
         data-track-section="Home Banner"
         className="relative overflow-hidden border-b border-black/10 bg-white grid-dots-light"
       >
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-8 py-12 sm:py-16 lg:py-20 grid gap-10 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-7 space-y-5">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-8 py-10 sm:py-14 lg:py-16 grid gap-8 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-6 space-y-5">
             <a
               href={b.mapsUrl}
               target="_blank"
@@ -102,31 +118,128 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
             </div>
           </div>
 
-          {/* Right Crisp Framed Architectural Preview */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-            <div className="col-span-1 rounded-2xl border border-black/10 bg-[#f3f2ef] p-3 shadow-xs flex flex-col justify-between">
-              <img
-                src="/assets/profiles/upvc-cutaway-dgu.png"
-                alt="Multi-Chamber uPVC Profile"
-                className="h-44 sm:h-52 w-full object-contain mx-auto"
-              />
-              <div className="mt-2 pt-2 border-t border-black/10 text-center">
-                <div className="text-xs font-bold text-[#111111]">uPVC + GI Core</div>
-                <div className="text-[10px] text-[#5b5b58]">60 / 80 / 90 Series</div>
-              </div>
+          {/* Right Crisp 5-Category Product Linkage Hub with uPVC / Aluminium Sliders */}
+          <div className="lg:col-span-6 space-y-3">
+            <div className="flex items-center justify-between px-1">
+              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.16em] text-[#5b5b58]">
+                5 Product Categories · Tap Any to Browse
+              </span>
+              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[#e44620]">
+                uPVC / Aluminium
+              </span>
             </div>
 
-            <div className="col-span-1 rounded-2xl border border-black/10 bg-[#f3f2ef] p-3 shadow-xs flex flex-col justify-between">
-              <img
-                src="/assets/photos/upvc-patio-door-hero.jpg"
-                alt="A-1 Almino Architectural Doors"
-                className="h-44 sm:h-52 w-full rounded-xl object-cover"
-              />
-              <div className="mt-2 pt-2 border-t border-black/10 text-center">
-                <div className="text-xs font-bold text-[#111111]">Aluminium &amp; ACP</div>
-                <div className="text-[10px] text-[#e44620] font-semibold">ACP from ₹55/sq.ft</div>
-              </div>
+            <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
+              {categories.map((cat, idx) => {
+                const isSplit = cat.hasSplit !== false
+                const isActive = isSplit && expandedCatId === cat.id
+                // Top 2 larger on desktop (span-3), bottom 3 crisp across (span-2); on mobile 2x2 + 5th full width
+                const spanClass =
+                  idx < 2
+                    ? 'col-span-1 sm:col-span-3'
+                    : idx === 4
+                    ? 'col-span-2 sm:col-span-2'
+                    : 'col-span-1 sm:col-span-2'
+
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      trackEvent('category', cat.shortLabel || cat.label)
+                      if (!isSplit) {
+                        onOpenCategory?.(cat.id, 'all')
+                      } else {
+                        setExpandedCatId((prev) => (prev === cat.id ? null : cat.id))
+                      }
+                    }}
+                    className={`${spanClass} group rounded-2xl border p-2.5 sm:p-3 text-left transition-all flex flex-col justify-between cursor-pointer ${
+                      isActive
+                        ? 'border-[#e44620] bg-white ring-2 ring-[#e44620]/20 shadow-md'
+                        : 'border-black/10 bg-[#f3f2ef] hover:bg-white hover:border-black/25 shadow-xs'
+                    }`}
+                  >
+                    <div className="relative h-24 sm:h-28 w-full rounded-xl overflow-hidden bg-white border border-black/5">
+                      <img
+                        src={cat.thumb || cat.subCategories?.[0]?.items?.[0]?.img}
+                        alt={cat.shortLabel || cat.label}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <span
+                        className={`absolute top-1.5 right-1.5 rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider ${
+                          isActive
+                            ? 'bg-[#e44620] text-white'
+                            : 'bg-[#111111]/85 text-white'
+                        }`}
+                      >
+                        {isSplit ? '2 Types' : 'Direct'}
+                      </span>
+                    </div>
+
+                    <div className="mt-2 pt-1.5 border-t border-black/10 flex items-center justify-between gap-1">
+                      <div className="min-w-0">
+                        <div className="text-xs sm:text-sm font-bold text-[#111111] truncate">
+                          {cat.shortLabel || cat.label}
+                        </div>
+                        <div className="text-[10px] text-[#5b5b58] truncate">
+                          {isSplit ? 'uPVC · Aluminium' : 'CNC Welders & Tools'}
+                        </div>
+                      </div>
+                      <ArrowRight
+                        className={`h-3.5 w-3.5 shrink-0 transition-transform ${
+                          isActive
+                            ? 'rotate-90 text-[#e44620]'
+                            : 'text-[#5b5b58] group-hover:translate-x-0.5 group-hover:text-[#111111]'
+                        }`}
+                      />
+                    </div>
+                  </button>
+                )
+              })}
             </div>
+
+            {/* Dual Mini Slider Drawer (uPVC | Aluminium) when a category is selected */}
+            {expandedCategory && (
+              <div className="rounded-2xl border border-[#e44620]/30 bg-[#f3f2ef] p-3 transition-all shadow-xs">
+                <div className="flex items-center justify-between mb-2 px-1">
+                  <span className="text-[11px] font-bold text-[#111111]">
+                    Open <span className="text-[#e44620]">{expandedCategory.shortLabel}</span> Products By Material:
+                  </span>
+                  <span className="font-mono-tech text-[9px] uppercase tracking-wider text-[#5b5b58]">
+                    Select One
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => onOpenCategory?.(expandedCategory.id, 'upvc')}
+                    className="group rounded-xl border border-black/10 bg-white px-3.5 py-2.5 text-left hover:border-[#16794c] hover:bg-[#16794c] hover:text-white transition cursor-pointer flex items-center justify-between gap-2 shadow-xs"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-extrabold">uPVC</div>
+                      <div className="text-[10px] opacity-75 truncate">
+                        {expandedCategory.shortLabel} · uPVC Range
+                      </div>
+                    </div>
+                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenCategory?.(expandedCategory.id, 'aluminium')}
+                    className="group rounded-xl border border-black/10 bg-white px-3.5 py-2.5 text-left hover:border-[#e44620] hover:bg-[#e44620] hover:text-white transition cursor-pointer flex items-center justify-between gap-2 shadow-xs"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-extrabold">Aluminium</div>
+                      <div className="text-[10px] opacity-75 truncate">
+                        {expandedCategory.shortLabel} · Alloy &amp; ACP
+                      </div>
+                    </div>
+                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -211,7 +324,8 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
                   type="button"
                   onClick={() => {
                     trackEvent('product', item.title)
-                    onOpenCategory?.(item.category.toLowerCase().includes('alum') ? 'aluminium' : 'upvc')
+                    const t = mapGalleryToTarget(item.category)
+                    onOpenCategory?.(t.catId, t.type)
                   }}
                   className="group relative w-[200px] sm:w-[250px] shrink-0 rounded-2xl border border-black/10 bg-white overflow-hidden text-left shadow-xs hover:shadow-md hover:border-[#e44620]/50 transition"
                 >

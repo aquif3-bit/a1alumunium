@@ -22,10 +22,21 @@ function getInitialRoute() {
   return 'home'
 }
 
+function getInitialProductState() {
+  if (typeof window === 'undefined') return { cat: 'profile', type: 'all' }
+  const params = new URLSearchParams(window.location.search)
+  return {
+    cat: params.get('cat') || 'profile',
+    type: params.get('type') || 'all',
+  }
+}
+
 export default function App() {
   const { trackEvent } = useCms()
+  const initialProd = getInitialProductState()
   const [route, setRoute] = useState(getInitialRoute)
-  const [activeCategoryId, setActiveCategoryId] = useState('upvc')
+  const [activeCategoryId, setActiveCategoryId] = useState(initialProd.cat)
+  const [activeMaterialType, setActiveMaterialType] = useState(initialProd.type)
   const [activeSubId, setActiveSubId] = useState('all')
   const [highlightedCode, setHighlightedCode] = useState(null)
   const [mediaModal, setMediaModal] = useState(null)
@@ -79,28 +90,34 @@ export default function App() {
     }
   }, [route, trackEvent])
 
-  const navigatePage = (nextPage) => {
-    const url = nextPage === 'home' ? '/' : `/${nextPage}`
+  const navigatePage = (nextPage, opts = {}) => {
+    let url = nextPage === 'home' ? '/' : `/${nextPage}`
+    if (nextPage === 'products' && opts.cat) {
+      const sp = new URLSearchParams()
+      sp.set('cat', opts.cat)
+      if (opts.type && opts.type !== 'all') sp.set('type', opts.type)
+      url = `/products?${sp.toString()}`
+    }
     window.history.pushState({}, '', url)
     setRoute(nextPage)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const handleChatNavigate = ({ page, categoryId, subId, itemCode, openCert }) => {
+  const handleChatNavigate = ({ page, categoryId, materialType, subId, itemCode, openCert }) => {
     if (openCert) {
       setCertOpen(true)
       return
     }
     if (categoryId) setActiveCategoryId(categoryId)
+    if (materialType) setActiveMaterialType(materialType)
+    else if (categoryId) setActiveMaterialType('all')
     if (subId) setActiveSubId(subId)
     if (itemCode) {
       setHighlightedCode(itemCode)
       setTimeout(() => setHighlightedCode(null), 2600)
     }
     if (page) {
-      const url = page === 'home' ? '/' : `/${page}`
-      window.history.pushState({}, '', url)
-      setRoute(page)
+      navigatePage(page, { cat: categoryId, type: materialType })
     }
     setTimeout(() => {
       if (itemCode) {
@@ -126,10 +143,11 @@ export default function App() {
         {route === 'home' && (
           <HomePage
             onNavigatePage={navigatePage}
-            onOpenCategory={(catId) => {
+            onOpenCategory={(catId, materialType = 'all') => {
               setActiveCategoryId(catId)
+              setActiveMaterialType(materialType)
               setActiveSubId('all')
-              navigatePage('products')
+              navigatePage('products', { cat: catId, type: materialType })
             }}
             onOpenMedia={(m) => setMediaModal(m)}
             onOpenCerts={() => setCertOpen(true)}
@@ -139,7 +157,18 @@ export default function App() {
         {route === 'products' && (
           <ProductsPage
             activeCategoryId={activeCategoryId}
-            onCategoryChange={setActiveCategoryId}
+            onCategoryChange={(catId) => {
+              setActiveCategoryId(catId)
+              setActiveMaterialType('all')
+              setActiveSubId('all')
+              navigatePage('products', { cat: catId, type: 'all' })
+            }}
+            activeMaterialType={activeMaterialType}
+            onMaterialTypeChange={(t) => {
+              setActiveMaterialType(t)
+              setActiveSubId('all')
+              navigatePage('products', { cat: activeCategoryId, type: t })
+            }}
             activeSubId={activeSubId}
             onSubChange={setActiveSubId}
             highlightedCode={highlightedCode}

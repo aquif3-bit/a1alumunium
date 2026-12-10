@@ -6,20 +6,21 @@ import {
   PRODUCT_CATEGORIES,
 } from '../data/a1Data'
 
-const CMS_STORAGE_KEY = 'a1_almino_cms_v2'
+const CMS_STORAGE_KEY = 'a1_almino_cms_v3'
+const CMS_SCHEMA_VERSION = 3
 const ANALYTICS_STORAGE_KEY = 'a1_almino_analytics_v1'
 
 export const DEFAULT_AI_CONFIG = {
   botName: 'A1 AI',
   subtitle: 'Instant Help · Click any link to view on site',
   welcomeText:
-    'Namaste! I am A1 AI for A-One Aluminium & Fabrication (Bariatu, Ranchi).\n\nSelect uPVC or Aluminium below, tap any photograph, or ask about ACP ₹55/sq.ft rates, showroom address, payment, or catalog download:',
+    'Namaste! I am A1 AI for A-One Aluminium & Fabrication (Bariatu, Ranchi).\n\nExplore our 5 categories (Profile, Windows, Hardware, ACP, Machines & Tools) — each splittable into uPVC or Aluminium — or ask about ACP ₹55/sq.ft rates, showroom map, or PDF download:',
   quickChips: [
-    'Show uPVC products',
-    'Show Aluminium & ACP',
-    'ACP ₹55/sq.ft shades',
-    'Hardware & Silicone rates',
-    'uPVC Welding Machines',
+    'Profile (uPVC & Aluminium)',
+    'Windows & Patio Doors',
+    'Hardware, Locks & Silicone',
+    'ACP Exterior ₹55/sq.ft',
+    'Machines & Welding Tools',
     'Bariatu Address & Map',
     'Download Catalog PDF',
   ],
@@ -36,6 +37,7 @@ export const DEFAULT_AI_CONFIG = {
 
 export function createDefaultCms() {
   return {
+    schemaVersion: CMS_SCHEMA_VERSION,
     business: BUSINESS,
     categories: PRODUCT_CATEGORIES,
     movingGallery: MOVING_GALLERY_PHOTOS,
@@ -167,7 +169,7 @@ export function CmsProvider({ children }) {
       const cached = localStorage.getItem(CMS_STORAGE_KEY)
       if (cached) {
         const parsed = JSON.parse(cached)
-        if (parsed?.categories?.length) {
+        if (parsed?.schemaVersion === CMS_SCHEMA_VERSION && parsed?.categories?.length) {
           return { ...createDefaultCms(), ...parsed }
         }
       }
@@ -184,7 +186,7 @@ export function CmsProvider({ children }) {
         const res = await fetch('/api/cms')
         if (res.ok) {
           const json = await res.json()
-          if (!cancelled && json?.data?.categories?.length) {
+          if (!cancelled && json?.data?.schemaVersion === CMS_SCHEMA_VERSION && json?.data?.categories?.length) {
             const merged = { ...createDefaultCms(), ...json.data }
             setCms(merged)
             localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(merged))
@@ -218,7 +220,7 @@ export function CmsProvider({ children }) {
   }, [])
 
   const saveCms = useCallback(async (nextState, adminToken) => {
-    const merged = { ...createDefaultCms(), ...nextState }
+    const merged = { ...createDefaultCms(), ...nextState, schemaVersion: CMS_SCHEMA_VERSION }
     setCms(merged)
     localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(merged))
     try {
@@ -230,13 +232,18 @@ export function CmsProvider({ children }) {
         },
         body: JSON.stringify({ data: merged }),
       })
-      return res.ok
+      return { ok: res.ok, persisted: res.ok ? 'server' : 'local' }
     } catch {
-      return false
+      return { ok: true, persisted: 'local' }
     }
   }, [])
 
-  const uploadPhotoFile = useCallback(async (blobOrFile, filename, adminToken) => {
+  const uploadPhotoFile = useCallback(async (blobOrFile, filenameOrToken, maybeToken) => {
+    const filename =
+      typeof filenameOrToken === 'string' && maybeToken !== undefined
+        ? filenameOrToken
+        : blobOrFile?.name || `photo-${Date.now()}.jpg`
+    const adminToken = maybeToken !== undefined ? maybeToken : filenameOrToken
     const dataUrl = await compressImageToDataUrl(blobOrFile)
     try {
       const res = await fetch('/api/cms/upload', {

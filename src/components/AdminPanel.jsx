@@ -74,8 +74,8 @@ export function AdminPanel({ onExitAdmin }) {
   const firstCat = draft.categories?.[0]
   const firstSub = firstCat?.subCategories?.[0]
   const [zipPublishTarget, setZipPublishTarget] = useState({
-    categoryId: firstCat?.id || 'upvc',
-    subCategoryId: firstSub?.id || 'upvc-casement',
+    categoryId: firstCat?.id || 'profile',
+    subCategoryId: firstSub?.id || 'profile-upvc',
     addToMovingGallery: true,
   })
 

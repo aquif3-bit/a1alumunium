@@ -6,6 +6,8 @@ import { useCms } from '../context/CmsContext'
 export function ProductsPage({
   activeCategoryId,
   onCategoryChange,
+  activeMaterialType = 'all',
+  onMaterialTypeChange,
   activeSubId,
   onSubChange,
   highlightedCode,
@@ -18,7 +20,16 @@ export function ProductsPage({
 
   const selectedCat =
     categories.find((c) => c.id === activeCategoryId) || categories[0]
-  const subCategories = selectedCat?.subCategories || []
+  const rawSubs = selectedCat?.subCategories || []
+  const isSplittable =
+    selectedCat?.hasSplit !== false &&
+    rawSubs.some((s) => s.type === 'upvc' || s.type === 'aluminium')
+
+  const subCategories =
+    isSplittable && activeMaterialType && activeMaterialType !== 'all'
+      ? rawSubs.filter((s) => s.type === activeMaterialType)
+      : rawSubs
+
   const selectedSub =
     activeSubId === 'all'
       ? null
@@ -59,7 +70,7 @@ export function ProductsPage({
               Products &amp; Sub-Categories
             </h1>
             <p className="max-w-2xl text-sm sm:text-base text-[#5b5b58]">
-              Select <strong>uPVC</strong> or <strong>Aluminium</strong> below to open all sub-categories, specifications, machines, ACP sheets, and hardware fittings.
+              Select any of our <strong>5 main categories</strong> (Profile, Windows, Hardware, ACP, or Machines &amp; Tools), then choose <strong>uPVC</strong> or <strong>Aluminium</strong> to filter specifications, photos, and dealer rates.
             </p>
           </div>
 
@@ -75,9 +86,9 @@ export function ProductsPage({
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-8 pt-8 space-y-8">
-        {/* Major Category Selector Cards (uPVC, Aluminium, + Admin Categories) */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-8 pt-8 space-y-6">
+        {/* 5 Main Category Selector Cards */}
+        <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
           {categories.map((cat) => {
             const isSelected = cat.id === selectedCat?.id
             const itemCount = (cat.subCategories || []).reduce(
@@ -91,9 +102,9 @@ export function ProductsPage({
                 onClick={() => {
                   onCategoryChange?.(cat.id)
                   onSubChange?.('all')
-                  trackEvent('category', cat.label)
+                  trackEvent('category', cat.shortLabel || cat.label)
                 }}
-                className={`rounded-2xl border p-5 sm:p-6 text-left transition ${
+                className={`rounded-2xl border p-4 text-left transition cursor-pointer flex flex-col justify-between ${
                   isSelected
                     ? 'border-[#111111] bg-[#111111] text-white shadow-md'
                     : 'border-black/10 bg-white text-[#111111] hover:border-[#e44620]'
@@ -101,28 +112,72 @@ export function ProductsPage({
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                       isSelected ? 'bg-[#e44620] text-white' : 'bg-[#f3f2ef] text-[#5b5b58]'
                     }`}
                   >
-                    {cat.subCategories?.length || 0} Sub-Categories · {itemCount} Items
+                    {itemCount} Items
                   </span>
                   <Layers className={`h-4 w-4 ${isSelected ? 'text-white/75' : 'text-[#5b5b58]'}`} />
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold mt-4">
-                  {cat.shortLabel || cat.label}
-                </h2>
-                <p
-                  className={`text-xs mt-1.5 leading-relaxed ${
-                    isSelected ? 'text-white/75' : 'text-[#5b5b58]'
-                  }`}
-                >
-                  {cat.badge} — {cat.subtitle}
-                </p>
+                <div className="mt-3">
+                  <h2 className="font-display text-xl sm:text-2xl font-bold">
+                    {cat.shortLabel || cat.label}
+                  </h2>
+                  <p
+                    className={`text-[11px] mt-1 line-clamp-2 leading-snug ${
+                      isSelected ? 'text-white/75' : 'text-[#5b5b58]'
+                    }`}
+                  >
+                    {cat.badge}
+                  </p>
+                </div>
               </button>
             )
           })}
         </div>
+
+        {/* Material Type Slider (uPVC / Aluminium) for Categories 1-4 */}
+        {isSplittable && (
+          <div className="rounded-2xl border border-black/10 bg-white p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#e44620] block">
+                {selectedCat.label} · Sub-Division
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-[#111111]">
+                Choose Material Track: uPVC or Aluminium
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 rounded-full border border-black/10 bg-[#f3f2ef] p-1">
+              {[
+                { id: 'all', label: 'All Types' },
+                { id: 'upvc', label: 'uPVC' },
+                { id: 'aluminium', label: 'Aluminium' },
+              ].map((opt) => {
+                const active = activeMaterialType === opt.id
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => onMaterialTypeChange?.(opt.id)}
+                    className={`rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition cursor-pointer ${
+                      active
+                        ? opt.id === 'upvc'
+                          ? 'bg-[#16794c] text-white shadow-xs'
+                          : opt.id === 'aluminium'
+                          ? 'bg-[#e44620] text-white shadow-xs'
+                          : 'bg-[#111111] text-white shadow-xs'
+                        : 'text-[#5b5b58] hover:text-[#111111]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Sub-Category Filter Bar + Quick Search */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl border border-black/10 bg-white p-4">
