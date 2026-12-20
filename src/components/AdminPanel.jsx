@@ -1773,6 +1773,8 @@ export function AdminPanel({ onExitAdmin }) {
                         >
                           <option value="upvc">uPVC Track</option>
                           <option value="aluminium">Aluminium Track</option>
+                          <option value="exterior">Exterior Track</option>
+                          <option value="interior">Interior Track</option>
                           <option value="machines">Direct / Tools</option>
                         </select>
                       </div>

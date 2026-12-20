@@ -22,9 +22,17 @@ export function ProductsPage({
   const selectedCat =
     categories.find((c) => c.id === activeCategoryId) || categories[0]
   const rawSubs = selectedCat?.subCategories || []
-  const isSplittable =
-    selectedCat?.hasSplit !== false &&
-    rawSubs.some((s) => s.type === 'upvc' || s.type === 'aluminium')
+  const splitKeys = selectedCat?.splitOptions?.length
+    ? selectedCat.splitOptions
+    : Array.from(new Set(rawSubs.map((s) => s.type).filter((t) => t && t !== 'machines')))
+  const isSplittable = selectedCat?.hasSplit !== false && splitKeys.length > 0
+
+  const SPLIT_LABELS = {
+    upvc: 'UPVC',
+    aluminium: 'Aluminium',
+    exterior: 'Exterior',
+    interior: 'Interior',
+  }
 
   const subCategories =
     isSplittable && activeMaterialType && activeMaterialType !== 'all'
@@ -71,7 +79,7 @@ export function ProductsPage({
               Products &amp; Sub-Categories
             </h1>
             <p className="max-w-2xl text-sm sm:text-base text-[#5b5b58]">
-              Select any of our <strong>5 main categories</strong> (Profile, Windows, Hardware, ACP, or Machines &amp; Tools), then choose <strong>uPVC</strong> or <strong>Aluminium</strong> to filter specifications, photos, and dealer rates.
+              Select any of our <strong>5 main categories</strong> (Profiles, Windows, Hardware, ACP, or Machines &amp; Tools), then choose <strong>UPVC / Aluminium</strong> or <strong>Exterior / Interior</strong> to inspect catalogue specifications.
             </p>
           </div>
 
@@ -140,7 +148,7 @@ export function ProductsPage({
           })}
         </div>
 
-        {/* Material Type Slider (uPVC / Aluminium) for Categories 1-4 */}
+        {/* Material / Sub-Division Slider (UPVC/Aluminium OR Exterior/Interior) */}
         {isSplittable && (
           <div className="rounded-2xl border border-black/10 bg-white p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -148,16 +156,15 @@ export function ProductsPage({
                 {selectedCat.label} · Sub-Division
               </span>
               <span className="text-xs sm:text-sm font-bold text-[#111111]">
-                Choose Material Track: uPVC or Aluminium
+                Choose Division: {splitKeys.map((k) => SPLIT_LABELS[k] || k).join(' or ')}
               </span>
             </div>
 
             <div className="flex items-center gap-2 rounded-full border border-black/10 bg-[#f3f2ef] p-1">
               {[
                 { id: 'all', label: 'All Types' },
-                { id: 'upvc', label: 'uPVC' },
-                { id: 'aluminium', label: 'Aluminium' },
-              ].map((opt) => {
+                ...splitKeys.map((k) => ({ id: k, label: SPLIT_LABELS[k] || k })),
+              ].map((opt, idx) => {
                 const active = activeMaterialType === opt.id
                 return (
                   <button
@@ -166,9 +173,9 @@ export function ProductsPage({
                     onClick={() => onMaterialTypeChange?.(opt.id)}
                     className={`rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition cursor-pointer ${
                       active
-                        ? opt.id === 'upvc'
+                        ? idx === 1
                           ? 'bg-[#16794c] text-white shadow-xs'
-                          : opt.id === 'aluminium'
+                          : idx === 2
                           ? 'bg-[#e44620] text-white shadow-xs'
                           : 'bg-[#111111] text-white shadow-xs'
                         : 'text-[#5b5b58] hover:text-[#111111]'

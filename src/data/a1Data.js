@@ -1,11 +1,26 @@
 export const BUSINESS = {
   legalName: 'A-One Aluminium & Fabrication',
   brandName: 'A-1 Almino™',
-  tagline: 'Profiles · Windows · Hardware · ACP Cladding · Welding Machines',
+  tagline: 'Profiles · Windows · Hardware · ACP Cladding · Machines & Tools',
   heroHeadline: 'A-ONE ALUMINIUM',
-  heroSubheadline: 'Architectural uPVC Profiles, Windows, Precision Hardware, Exterior & Interior ACP Panels, and CNC Fabrication Machines.',
+  heroSubheadline:
+    'ISO 9001:2015 certified supplier of uPVC & Aluminium architectural profiles, engineered window systems, hardware, exterior/interior ACP panels, and fabrication machinery.',
   aboutSummary:
-    'M/S A-One Aluminium & Fabrication (A-1 Almino™) is an ISO 9001:2015 certified manufacturer, importer, exporter, and trusted supplier of uPVC & Aluminium profiles, casement & sliding window systems, architectural hardware, exterior & interior ACP panels, galvanized steel cores, and automated CNC fabrication machinery in Bariatu, Ranchi.',
+    'M/S A-One Aluminium & Fabrication (A-1 Almino™) is an ISO 9001:2015 certified manufacturer, importer, exporter, and supplier headquartered in Bariatu, Ranchi (Jharkhand). Guided by verified quality management systems, registered trademark protection under Class 06, and licensed IEC import-export operations, we deliver consistent structural grades across multi-chamber uPVC profiles, 6063 architectural aluminium sections, exterior and interior ACP sheets, certified hardware, and CNC fabrication equipment for homeowners, architects, builders, and fabrication workshops.',
+  aboutPillars: [
+    {
+      title: 'ISO 9001:2015 Quality Standard',
+      desc: 'Certified under UQ - 2025121708 with strict dimensional inspection across uPVC wall thicknesses, GI steel cores, and 6063 aluminium alloys.',
+    },
+    {
+      title: 'Reliable Stock & Wholesale Fulfillment',
+      desc: 'Ready inventory of 5.9 m extrusion bars, weatherproof ACP sheets, sealed hardware kits, and CNC welders from our Bariatu distribution desk.',
+    },
+    {
+      title: 'Client & Fabricator Partnership',
+      desc: 'Transparent specification sheets, full PDF catalog access, direct WhatsApp estimation, and technical machinery guidance for every project scale.',
+    },
+  ],
   navTabs: [
     { id: 'home', label: 'Home', page: 'home' },
     { id: 'products', label: 'Products', page: 'products' },
@@ -16,15 +31,15 @@ export const BUSINESS = {
     heroTabCols: 'bento-5',
     certCols: 3,
     founderCols: 2,
-    showProductPrice: true,
     showProductCode: true,
     showProductSpec: true,
+    showProductPrice: true,
   },
   aboutPoints: [
-    '60 Casement & 55/80/90 Sliding uPVC Series',
-    'Exterior & 3D Designer ACP Panels (from ₹55/sq.ft)',
-    'Velfit, Shailesh & Euroking Genuine Hardware',
-    'Single & Double Head CNC Welding Machines',
+    'ISO 9001:2015 Quality Management (Cert: UQ - 2025121708)',
+    'Registered Trademark A-1 Almino™ (TM: 5712189 · Class 06)',
+    'Verified Global Importer-Exporter Code (IEC: BFPPK0544G)',
+    'Complete Technical Catalogue for Retail & Fabricator Orders',
   ],
   certifications: [
     {
@@ -52,15 +67,15 @@ export const BUSINESS = {
   founder: {
     name: 'Mohammad Moinul Khairi',
     role: 'Founder & Proprietor · M/S A-One Aluminium & Fabrication',
-    bio: 'Backed by over 10–15 years of proven business experience across Jharkhand, Mohammad Moinul Khairi has built trusted enterprises spanning architectural fenestration, aluminium & uPVC distribution, ACP facade panels, hardware trading, and fabrication machinery supply.',
+    bio: 'Under the proprietorship of Mohammad Moinul Khairi, M/S A-One Aluminium & Fabrication upholds ISO 9001:2015 certified sourcing, registered Class 06 trademark standards (A-1 Almino™), and IEC-authorized distribution across architectural uPVC profiles, aluminium systems, ACP cladding, hardware, and fabrication machinery.',
     highlights: [
       {
-        title: '10–15+ Years Legacy',
-        desc: 'Over a decade of deep industry roots supplying builders, architects, and fabricators across Ranchi & Jharkhand.',
+        title: 'Verified Quality Governance',
+        desc: 'Operations aligned with ISO 9001:2015 standards (UQ - 2025121708) for reliable specification accuracy and material consistency.',
       },
       {
-        title: 'Multi-Venture Leadership',
-        desc: 'Hands-on experience running diverse commercial enterprises across manufacturing, import-export, and wholesale hardware trade.',
+        title: 'Direct Distribution & Support',
+        desc: 'Serving retail clients, architects, and fabrication partners from A.E Complex, Bariatu Main Road, Ranchi with responsive billing and service.',
       },
     ],
   },
@@ -91,7 +106,7 @@ export const BUSINESS = {
 }
 
 export function getWhatsAppUrl(
-  topic = 'Profile, Windows, Hardware, ACP panels & fabrication machines',
+  topic = 'Profiles, Windows, Hardware, ACP panels & fabrication machines',
   business = BUSINESS
 ) {
   const num = String(
@@ -102,31 +117,40 @@ export function getWhatsAppUrl(
   return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`
 }
 
-// Structured 5 Main Product Categories:
-// 1. Profile (uPVC / Aluminium)
-// 2. Windows (uPVC / Aluminium)
-// 3. Hardware (uPVC / Aluminium)
-// 4. ACP (uPVC / Aluminium)
-// 5. Machines & Tools (Direct — no uPVC/Aluminium split)
+export const SPLIT_TYPE_LABELS = {
+  upvc: 'UPVC',
+  aluminium: 'Aluminium',
+  exterior: 'Exterior',
+  interior: 'Interior',
+  machines: 'Direct',
+}
+
+// Structured 5 Product Categories matching client specification & A1-Almino-Catalog.pdf:
+// 1. Profiles (UPVC / Aluminium)
+// 2. Windows (UPVC / Aluminium)
+// 3. Hardware (UPVC / Aluminium)
+// 4. ACP (Exterior / Interior)
+// 5. Machines & Tools (Direct — no sub-split)
 export const PRODUCT_CATEGORIES = [
   {
     id: 'profile',
-    label: 'Profiles & Sections',
-    shortLabel: 'Profile',
-    badge: 'uPVC · Aluminium · GI Core',
+    label: 'Profiles',
+    shortLabel: 'Profiles',
+    badge: 'UPVC · Aluminium',
     hasSplit: true,
-    thumb: '/assets/profiles/upvc-cutaway-dgu.png',
+    splitOptions: ['upvc', 'aluminium'],
+    splitSubtitle: 'Select UPVC or Aluminium',
     subtitle:
-      'Lead-free multi-chamber uPVC extrusion profiles, GI steel reinforcement bars, and precision 6063 architectural aluminium sections.',
+      'Lead-free multi-chamber uPVC extrusion bars, galvanized steel cores, and 6063 architectural aluminium sections for windows, doors, and partitions.',
     subCategories: [
       {
         id: 'profile-upvc',
         type: 'upvc',
-        label: 'uPVC Profiles & GI Steel Cores',
+        label: 'UPVC Profiles & GI Steel Cores',
         items: [
           {
             code: '60XK · 60PKD · 60DK',
-            name: '60 Casement Small, D & Large uPVC Frames',
+            name: '60 Casement Small, D & Large UPVC Frames',
             spec: '2.2–2.3 mm Wall · 0.88–1.167 kg/m · 5.9 m Standard Bar · 6 Pcs/Bag',
             price: '5.9 m Bar',
             img: '/assets/profiles/sheet-60-casement.jpg',
@@ -147,7 +171,7 @@ export const PRODUCT_CATEGORIES = [
           },
           {
             code: '60ZTD · 60ZHZT · 60DYA',
-            name: 'White & Woodgrain uPVC Foil Profiles',
+            name: 'White & Woodgrain UPVC Foil Profiles',
             spec: 'UV-Stabilized Foil · Mullions, Lap Joints & Glazing Beads (1.6–2.5mm)',
             price: 'White / Oak',
             img: '/assets/profiles/upvc-white-woodgrain-sections.jpg',
@@ -164,28 +188,28 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'profile-aluminium',
         type: 'aluminium',
-        label: 'Aluminium Architectural Sections & Channels',
+        label: 'Aluminium Architectural Sections & Extrusions',
         items: [
           {
             code: '6063-SLIM',
-            name: '6063 Architectural Aluminium Frame & Track Profiles',
-            spec: 'Heavy-Gauge Mill, Anodized Silver & Powder-Coated Framing Extrusions',
+            name: '6063 Architectural Aluminium Window & Track Sections',
+            spec: 'Anodized Silver, Champagne Bronze & Charcoal Matte Extrusions',
             price: '6063 Alloy',
+            img: '/assets/aluminium/alu-6063-sections.jpg',
+          },
+          {
+            code: 'ALU-CHAN-BAR',
+            name: 'Heavy-Gauge Aluminium Box & Partition Channels',
+            spec: 'Precision Structural Sections for Framing, Stiffeners & Sub-Frames',
+            price: 'Mill / Coated',
             img: '/assets/profiles/gi-reinforcement-channels.png',
           },
           {
             code: 'ALU-LOUVER-SEC',
-            name: 'Aluminium Louver & Rectangular Partition Box Sections',
-            spec: '38mm / 50mm / 75mm Structural Sections for Commercial Shopfronts',
-            price: 'Mill / Coated',
-            img: '/assets/profiles/sheet-louver-sliding.jpg',
-          },
-          {
-            code: 'ALU-THM-BAR',
-            name: 'Thermal-Break Aluminium Sash & Glazing Profile Bars',
-            spec: 'Supports 5mm–24mm Toughened & DGU Acoustic Glass Assemblies',
+            name: 'Aluminium Louver & Glazing Bead Profile Series',
+            spec: 'Supports 5mm–24mm Toughened & Acoustic Double-Glazed Glass',
             price: 'Custom Cut',
-            img: '/assets/profiles/upvc-cutaway-dgu.png',
+            img: '/assets/hardware/louver-brackets-hardware.png',
           },
         ],
       },
@@ -195,34 +219,35 @@ export const PRODUCT_CATEGORIES = [
     id: 'windows',
     label: 'Windows & Doors',
     shortLabel: 'Windows',
-    badge: 'uPVC & Aluminium Systems',
+    badge: 'UPVC · Aluminium',
     hasSplit: true,
-    thumb: '/assets/photos/upvc-patio-door-hero.jpg',
+    splitOptions: ['upvc', 'aluminium'],
+    splitSubtitle: 'Select UPVC or Aluminium',
     subtitle:
-      'Sound-insulated uPVC and slimline aluminium casement, 2/3-track sliding windows, French patio doors, and ventilation louvers.',
+      'Engineered UPVC and architectural Aluminium sliding windows, DGU casement systems, French patio doors, and ventilation louvers.',
     subCategories: [
       {
         id: 'windows-upvc',
         type: 'upvc',
-        label: 'uPVC Casement, Sliding & Patio Windows',
+        label: 'UPVC Casement, Sliding & Patio Windows',
         items: [
           {
             code: '60WKCS2 · DGU',
-            name: '5-Chamber uPVC Casement Windows (DGU Ready)',
+            name: '5-Chamber UPVC Casement Windows (DGU Ready)',
             spec: 'Out-Swing & In-Swing · 24mm/28mm Double Glazing · Multi-Point Seal',
             price: 'ISO 9001',
             img: '/assets/profiles/upvc-cutaway-dgu.png',
           },
           {
             code: 'PATIO-UPVC-3T',
-            name: 'uPVC Multi-Track Sliding Windows & French Patio Doors',
+            name: 'UPVC Multi-Track Sliding Windows & French Patio Doors',
             spec: 'Smooth Dual Rollers + Pleated SS 304 Fly Mesh Track Option',
             price: 'Custom Fit',
             img: '/assets/photos/upvc-patio-door-hero.jpg',
           },
           {
             code: '30WZZST · LOUVER',
-            name: 'uPVC Fixed Grille, Bathroom Louver & Top-Hung Ventilators',
+            name: 'UPVC Fixed Grille, Louver & Top-Hung Ventilators',
             spec: 'Watertight Sash Overlap with Built-in Storm Drainage Channels',
             price: 'Made to Size',
             img: '/assets/profiles/sheet-louver-sliding.jpg',
@@ -232,28 +257,28 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'windows-aluminium',
         type: 'aluminium',
-        label: 'Aluminium Slimline Windows & Facade Doors',
+        label: 'Aluminium Slimline Windows & Commercial Doors',
         items: [
           {
-            code: 'ALU-SLIDE-WIN',
-            name: 'Slimline Architectural Aluminium 2 & 3 Track Sliding Windows',
+            code: 'ALU-SLIDE-3T',
+            name: 'Slimline Architectural Aluminium 3-Track Sliding Windows',
             spec: 'Minimal Sightline Frames · Heavy Duty Bearings · Anodized & Black Matt',
             price: 'Heavy Series',
-            img: '/assets/photos/upvc-patio-door-hero.jpg',
+            img: '/assets/aluminium/alu-slimline-sliding.jpg',
           },
           {
             code: 'ALU-CASEM-DOOR',
-            name: 'Commercial Aluminium Casement & Partition Doors',
-            spec: '100mm Mortise Cross Key Lock & Heavy Tower Bolt Compatible',
+            name: 'Architectural Aluminium Casement & Office Partition Systems',
+            spec: 'Slim Mullions, Satin Stainless Hardware & 100mm Mortise Lock Ready',
             price: '6063 Extrusion',
-            img: '/assets/hardware/louver-brackets-hardware.png',
+            img: '/assets/aluminium/alu-casement-partition.jpg',
           },
           {
-            code: 'ALU-VENTS',
+            code: 'ALU-LOUVER-WIN',
             name: 'Aluminium Exhaust, Frosted Louver & Shopfront Windows',
-            spec: 'Rust-Free Exterior Construction for Apartments & Commercial Complexes',
+            spec: 'Corrosion-Resistant Exterior Framing for Apartments & Facades',
             price: 'Bariatu Stock',
-            img: '/assets/photos/hardware-lineup-banner.jpg',
+            img: '/assets/hardware/louver-brackets-hardware.png',
           },
         ],
       },
@@ -261,22 +286,23 @@ export const PRODUCT_CATEGORIES = [
   },
   {
     id: 'hardware',
-    label: 'Hardware & Fittings',
+    label: 'Hardware',
     shortLabel: 'Hardware',
-    badge: 'Rollers · Locks · Handles · Silicone',
+    badge: 'UPVC · Aluminium',
     hasSplit: true,
-    thumb: '/assets/photos/hardware-lineup-banner.jpg',
+    splitOptions: ['upvc', 'aluminium'],
+    splitSubtitle: 'Select UPVC or Aluminium',
     subtitle:
-      'Original A-1 Almino™, Velfit, Euroking, Shailesh & MU hardware — rollers, multi-point espags, handles, mortise locks, mesh & silicone.',
+      'Original A-1 Almino™, Velfit, Euroking, Shailesh & MU architectural hardware — rollers, espags, handles, mortise locks, mesh & silicone.',
     subCategories: [
       {
         id: 'hardware-upvc',
         type: 'upvc',
-        label: 'uPVC Rollers, Latches, Mesh & Sealants',
+        label: 'UPVC Rollers, Latches, Mesh & Sealants',
         items: [
           {
             code: 'A1-RL-16MM',
-            name: 'A-1 Almino™ 16mm & Euroking Heavy uPVC Rollers',
+            name: 'A-1 Almino™ 16mm & Euroking Heavy UPVC Rollers',
             spec: 'Noise-Free Nylon Dual Wheel · MS Zinc & SS 201 Adjustable Bodies',
             price: '100 Pcs/Box',
             img: '/assets/hardware/a1-almino-16mm-upvc-roller.jpg',
@@ -314,7 +340,7 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'hardware-aluminium',
         type: 'aluminium',
-        label: 'Aluminium Handles, Bolts & 100mm Locks',
+        label: 'Aluminium Handles, Bolts & 100mm Mortise Locks',
         items: [
           {
             code: 'A1-TB-HANDLE',
@@ -339,8 +365,8 @@ export const PRODUCT_CATEGORIES = [
           },
           {
             code: 'SHAILESH-SL',
-            name: 'Shailesh Aluminium Window Latches & Louver Brackets',
-            spec: 'Complete Sliding Flush Locks, Corner Cleats & Heavy Hinges',
+            name: 'Shailesh Aluminium Window Latches & Heavy Handles',
+            spec: 'Complete Sliding Flush Locks, Door Handles & Corner Hardware',
             price: 'Wholesale',
             img: '/assets/hardware/shailesh-sliding-locks.png',
           },
@@ -350,18 +376,19 @@ export const PRODUCT_CATEGORIES = [
   },
   {
     id: 'acp',
-    label: 'ACP Cladding (Exterior & Interior)',
+    label: 'ACP Cladding',
     shortLabel: 'ACP',
-    badge: 'From ₹55 / sq.ft · Wood, Marble & 3D',
+    badge: 'Exterior · Interior',
     hasSplit: true,
-    thumb: '/assets/acp/exterior-acp-55-colorchart.jpg',
+    splitOptions: ['exterior', 'interior'],
+    splitSubtitle: 'Select Exterior or Interior',
     subtitle:
-      'Weatherproof exterior facade Aluminium Composite Panels (starting ₹55/sq.ft) plus luxury interior woodgrain, 3D & marble ACP laminates.',
+      'Weatherproof Exterior facade ACP sheets starting at ₹55/sq.ft alongside high-gloss Marble, Botanical, and Designer Interior ACP series.',
     subCategories: [
       {
-        id: 'acp-aluminium',
-        type: 'aluminium',
-        label: 'Aluminium Exterior Facade ACP Panels (₹55+)',
+        id: 'acp-exterior',
+        type: 'exterior',
+        label: 'Exterior Facade ACP Panels (From ₹55 / sq.ft)',
         items: [
           {
             code: 'ACP-55-EXT',
@@ -394,9 +421,9 @@ export const PRODUCT_CATEGORIES = [
         ],
       },
       {
-        id: 'acp-upvc',
-        type: 'upvc',
-        label: 'Interior Designer Marble, Botanical & Laminates',
+        id: 'acp-interior',
+        type: 'interior',
+        label: 'Interior Marble, Botanical & Designer ACP',
         items: [
           {
             code: 'ACP-MARBLE',
@@ -408,7 +435,7 @@ export const PRODUCT_CATEGORIES = [
           {
             code: 'ACP-BOTANIC',
             name: 'Botanical & Tropical Printed Interior Cladding',
-            spec: 'Washable Stain-Free Interior Core · Matches uPVC Trim Accents',
+            spec: 'Washable Stain-Free Core for Commercial Interiors & Hospitality',
             price: 'Designer Line',
             img: '/assets/acp/acp-botanical-designer.jpg',
           },
@@ -433,10 +460,11 @@ export const PRODUCT_CATEGORIES = [
   {
     id: 'machines',
     label: 'Machines & Tools',
-    shortLabel: 'Machines',
-    badge: 'CNC Welders · Cleaners · Hand Tools',
+    shortLabel: 'Machines & Tools',
+    badge: 'CNC Welders · Cleaners · Tools',
     hasSplit: false,
-    thumb: '/assets/machines/single-head-welder.jpg',
+    splitOptions: [],
+    splitSubtitle: 'Welders & Fabrication Tools',
     subtitle:
       'Factory-grade CNC Single-Head, Seamless, and Double-Head uPVC welding machines plus manual welders, water-slot routers & workshop tools.',
     subCategories: [
@@ -480,24 +508,24 @@ export const PRODUCT_CATEGORIES = [
   },
 ]
 
-// Flat visual reel / moving gallery of authentic folder photos for Home Auto-Shuffler
+// Flat visual reel / moving gallery of authentic & studio architectural photos
 export const MOVING_GALLERY_PHOTOS = [
-  { id: 'mg-1', title: '5-Chamber uPVC Profile', category: 'Profile · uPVC', price: 'GI Steel Core', img: '/assets/profiles/upvc-cutaway-dgu.png' },
-  { id: 'mg-2', title: 'Exterior ACP Panels', category: 'ACP · Aluminium', price: '₹55 / sq.ft.', img: '/assets/acp/exterior-acp-55-colorchart.jpg' },
-  { id: 'mg-3', title: 'A-1 Almino™ 16mm Roller', category: 'Hardware · uPVC', price: 'Noise Free', img: '/assets/hardware/a1-almino-16mm-upvc-roller.jpg' },
-  { id: 'mg-4', title: '3D Copper Star ACP', category: 'ACP · Aluminium', price: 'Designer ACP', img: '/assets/acp/acp-3d-copper-star.jpg' },
-  { id: 'mg-5', title: 'Velfit RB-1205 Latch', category: 'Hardware · uPVC', price: '5-Yr Warranty', img: '/assets/hardware/velfit-rb1205-latch.jpg' },
-  { id: 'mg-6', title: 'Aluminium Bolts & Handles', category: 'Hardware · Aluminium', price: '6063 Alloy', img: '/assets/hardware/a1-almino-bolt-and-handle-combo.jpg' },
-  { id: 'mg-7', title: 'Single Head Welder SHZ01-140', category: 'Machines & Tools', price: 'CNC Fusion', img: '/assets/machines/single-head-welder.jpg' },
-  { id: 'mg-8', title: '6" L-Drop & WP-789 Silicone', category: 'Hardware · uPVC', price: '₹32.50 / ₹88', img: '/assets/hardware/ldrop-euroking-silicone-rates.jpg' },
-  { id: 'mg-9', title: 'Walnut Woodgrain ACP', category: 'ACP · Aluminium', price: 'Weather Proof', img: '/assets/acp/acp-walnut-woodgrain.jpg' },
-  { id: 'mg-10', title: 'Black Gold Marble ACP', category: 'ACP · Interior', price: 'Gloss Stone', img: '/assets/acp/acp-black-gold-marble.jpg' },
-  { id: 'mg-11', title: '100mm Mortise Cross Locks', category: 'Hardware · Aluminium', price: 'Full SS / Brass', img: '/assets/hardware/mortise-100mm-locks.png' },
-  { id: 'mg-12', title: 'SS 304 Wire Mesh Rolls', category: 'Hardware · uPVC', price: '3–5 ft × 100 ft', img: '/assets/hardware/wire-mesh-studio.png' },
-  { id: 'mg-13', title: 'Double Head Welder', category: 'Machines & Tools', price: 'Factory Line', img: '/assets/machines/double-head-welder.jpg' },
-  { id: 'mg-14', title: 'Virgin EPDM Gasket Coils', category: 'Hardware · uPVC', price: 'Type K / O / E / L', img: '/assets/hardware/virgin-epdm-gasket-coils.jpg' },
-  { id: 'mg-15', title: 'Shailesh Sliding Latches', category: 'Hardware · Aluminium', price: 'Window Locks', img: '/assets/hardware/shailesh-sliding-locks.png' },
-  { id: 'mg-16', title: 'uPVC Patio French Door', category: 'Windows · uPVC', price: 'Multi-Point', img: '/assets/photos/upvc-patio-door-hero.jpg' },
+  { id: 'mg-1', title: '5-Chamber UPVC Profile', category: 'Profiles · UPVC', price: 'GI Steel Core', img: '/assets/profiles/upvc-cutaway-dgu.png' },
+  { id: 'mg-2', title: '6063 Aluminium Sections', category: 'Profiles · Aluminium', price: 'Black / Silver / Bronze', img: '/assets/aluminium/alu-6063-sections.jpg' },
+  { id: 'mg-3', title: 'Exterior ACP Panels', category: 'ACP · Exterior', price: '₹55 / sq.ft.', img: '/assets/acp/exterior-acp-55-colorchart.jpg' },
+  { id: 'mg-4', title: 'Slimline Aluminium Sliding', category: 'Windows · Aluminium', price: '3-Track Slim', img: '/assets/aluminium/alu-slimline-sliding.jpg' },
+  { id: 'mg-5', title: 'A-1 Almino™ 16mm Roller', category: 'Hardware · UPVC', price: 'Noise Free', img: '/assets/hardware/a1-almino-16mm-upvc-roller.jpg' },
+  { id: 'mg-6', title: 'Black Gold Marble ACP', category: 'ACP · Interior', price: 'Interior Gloss', img: '/assets/acp/acp-black-gold-marble.jpg' },
+  { id: 'mg-7', title: 'Velfit RB-1205 Latch', category: 'Hardware · UPVC', price: '5-Yr Warranty', img: '/assets/hardware/velfit-rb1205-latch.jpg' },
+  { id: 'mg-8', title: 'Aluminium Office Doors', category: 'Windows · Aluminium', price: 'Partition Series', img: '/assets/aluminium/alu-casement-partition.jpg' },
+  { id: 'mg-9', title: 'Single Head Welder SHZ01-140', category: 'Machines & Tools', price: 'CNC Fusion', img: '/assets/machines/single-head-welder.jpg' },
+  { id: 'mg-10', title: '3D Copper Star ACP', category: 'ACP · Exterior', price: 'Designer ACP', img: '/assets/acp/acp-3d-copper-star.jpg' },
+  { id: 'mg-11', title: 'Aluminium Bolts & Handles', category: 'Hardware · Aluminium', price: '6063 Alloy', img: '/assets/hardware/a1-almino-bolt-and-handle-combo.jpg' },
+  { id: 'mg-12', title: 'SS 304 Wire Mesh Rolls', category: 'Hardware · UPVC', price: '3–5 ft × 100 ft', img: '/assets/hardware/wire-mesh-studio.png' },
+  { id: 'mg-13', title: '100mm Mortise Cross Locks', category: 'Hardware · Aluminium', price: 'Full SS / Brass', img: '/assets/hardware/mortise-100mm-locks.png' },
+  { id: 'mg-14', title: 'Double Head Welder', category: 'Machines & Tools', price: 'Factory Line', img: '/assets/machines/double-head-welder.jpg' },
+  { id: 'mg-15', title: 'Virgin EPDM Gasket Coils', category: 'Hardware · UPVC', price: 'Type K / O / E / L', img: '/assets/hardware/virgin-epdm-gasket-coils.jpg' },
+  { id: 'mg-16', title: 'UPVC Patio French Door', category: 'Windows · UPVC', price: 'Multi-Point', img: '/assets/photos/upvc-patio-door-hero.jpg' },
 ]
 
 export const FAQS = [
@@ -511,6 +539,6 @@ export const FAQS = [
   },
   {
     q: 'What are the five main product categories?',
-    a: 'We organize our range into 5 main categories: Profile (uPVC & Aluminium), Windows (uPVC & Aluminium), Hardware (uPVC & Aluminium), ACP (Exterior & Interior panels from ₹55/sq.ft), and Machines & Tools (CNC & manual welding machinery).',
+    a: 'We organize our range into 5 main categories: Profiles (UPVC & Aluminium), Windows (UPVC & Aluminium), Hardware (UPVC & Aluminium), ACP (Exterior & Interior panels from ₹55/sq.ft), and Machines & Tools.',
   },
 ]

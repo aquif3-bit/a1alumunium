@@ -43,13 +43,28 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
 
   const mapGalleryToTarget = (catText = '') => {
     const low = catText.toLowerCase()
-    const mat = low.includes('upvc') ? 'upvc' : low.includes('alum') ? 'aluminium' : 'all'
+    const mat = low.includes('exterior')
+      ? 'exterior'
+      : low.includes('interior')
+      ? 'interior'
+      : low.includes('upvc')
+      ? 'upvc'
+      : low.includes('alum')
+      ? 'aluminium'
+      : 'all'
     if (low.includes('machine')) return { catId: 'machines', type: 'all' }
-    if (low.includes('acp')) return { catId: 'acp', type: mat }
+    if (low.includes('acp')) return { catId: 'acp', type: mat === 'all' ? 'exterior' : mat }
     if (low.includes('hardware')) return { catId: 'hardware', type: mat }
     if (low.includes('window')) return { catId: 'windows', type: mat }
     if (low.includes('profile')) return { catId: 'profile', type: mat }
-    return { catId: mat === 'aluminium' ? 'acp' : 'profile', type: mat }
+    return { catId: 'profile', type: 'upvc' }
+  }
+
+  const SPLIT_META = {
+    upvc: { label: 'UPVC', accentHover: 'hover:border-[#16794c] hover:bg-[#16794c]' },
+    aluminium: { label: 'Aluminium', accentHover: 'hover:border-[#e44620] hover:bg-[#e44620]' },
+    exterior: { label: 'Exterior', accentHover: 'hover:border-[#e44620] hover:bg-[#e44620]' },
+    interior: { label: 'Interior', accentHover: 'hover:border-[#16794c] hover:bg-[#16794c]' },
   }
 
   // Auto-shuffle spotlight order gently every 6.5s so products feel alive & dynamic
@@ -204,7 +219,7 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
                               : 'bg-white text-[#5b5b58] border border-black/10'
                           }`}
                         >
-                          {isSplit ? 'uPVC / Alu' : 'Direct'}
+                          {isSplit ? cat.badge || 'UPVC · Alu' : 'Direct'}
                         </span>
                       </div>
                       <div className="text-sm sm:text-base font-bold truncate">
@@ -215,7 +230,9 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
                           isActive ? 'text-white/70' : 'text-[#5b5b58]'
                         }`}
                       >
-                        {isSplit ? 'Select uPVC or Aluminium' : 'Welders & Workshop Tools'}
+                        {isSplit
+                          ? cat.splitSubtitle || 'Select Sub-Category'
+                          : 'Welders & Workshop Tools'}
                       </div>
                     </div>
 
@@ -231,7 +248,7 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
               })}
             </div>
 
-            {/* Dual Mini Slider Drawer (uPVC | Aluminium) when a category is selected */}
+            {/* Dual Mini Slider Drawer (UPVC/Aluminium OR Exterior/Interior) */}
             {expandedCategory && (
               <div className="rounded-2xl border border-[#e44620]/35 bg-[#f3f2ef] p-2.5 sm:p-3 transition-all shadow-xs">
                 <div className="flex items-center justify-between mb-2 px-1">
@@ -243,33 +260,31 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => onOpenCategory?.(expandedCategory.id, 'upvc')}
-                    className="group min-h-[48px] rounded-xl border border-black/10 bg-white px-3 sm:px-3.5 py-2.5 text-left hover:border-[#16794c] hover:bg-[#16794c] hover:text-white transition cursor-pointer flex items-center justify-between gap-1.5 shadow-xs"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-extrabold">uPVC</div>
-                      <div className="text-[10px] opacity-75 truncate">
-                        {expandedCategory.shortLabel} Range
-                      </div>
-                    </div>
-                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => onOpenCategory?.(expandedCategory.id, 'aluminium')}
-                    className="group min-h-[48px] rounded-xl border border-black/10 bg-white px-3 sm:px-3.5 py-2.5 text-left hover:border-[#e44620] hover:bg-[#e44620] hover:text-white transition cursor-pointer flex items-center justify-between gap-1.5 shadow-xs"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-extrabold">Aluminium</div>
-                      <div className="text-[10px] opacity-75 truncate">
-                        Alloy &amp; ACP
-                      </div>
-                    </div>
-                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
-                  </button>
+                  {(expandedCategory.splitOptions?.length
+                    ? expandedCategory.splitOptions
+                    : ['upvc', 'aluminium']
+                  ).map((optKey) => {
+                    const meta = SPLIT_META[optKey] || {
+                      label: optKey,
+                      accentHover: 'hover:border-[#111111] hover:bg-[#111111]',
+                    }
+                    return (
+                      <button
+                        key={optKey}
+                        type="button"
+                        onClick={() => onOpenCategory?.(expandedCategory.id, optKey)}
+                        className={`group min-h-[48px] rounded-xl border border-black/10 bg-white px-3 sm:px-3.5 py-2.5 text-left ${meta.accentHover} hover:text-white transition cursor-pointer flex items-center justify-between gap-1.5 shadow-xs`}
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs sm:text-sm font-extrabold">{meta.label}</div>
+                          <div className="text-[10px] opacity-75 truncate">
+                            {expandedCategory.shortLabel} · {meta.label}
+                          </div>
+                        </div>
+                        <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
             )}
@@ -388,52 +403,71 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
         </div>
       </section>
 
-      {/* 3. ABOUT US BOX */}
+      {/* 3. ABOUT US — ISO 9001:2015 CORPORATE PROFILE */}
       <section data-track-section="About Us" className="py-12 sm:py-16 px-4 sm:px-8">
-        <div className="mx-auto max-w-[1240px] rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-12 shadow-xs grid gap-8 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#e44620]">
-              <Building2 className="h-4 w-4" />
-              <span>About Us · {b.brandName}</span>
+        <div className="mx-auto max-w-[1240px] rounded-3xl border border-black/10 bg-white p-6 sm:p-10 lg:p-12 shadow-xs space-y-8">
+          <div className="grid gap-8 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#e44620]">
+                <Building2 className="h-4 w-4" />
+                <span>About Us · {b.isoStandard} Certified Company</span>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111111]">
+                {b.legalName} ({b.brandName})
+              </h2>
+              <p className="text-sm sm:text-base text-[#5b5b58] leading-relaxed">
+                {b.aboutSummary}
+              </p>
+              <div className="grid sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm font-medium text-[#111111]">
+                {aboutPoints.map((pt, pIdx) => (
+                  <div key={`${pIdx}-${pt}`} className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[#16794c] shrink-0 mt-0.5" />
+                    <span>{pt}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111111]">
-              {b.legalName}
-            </h2>
-            <p className="text-sm sm:text-base text-[#5b5b58] leading-relaxed">
-              {b.aboutSummary}
-            </p>
-            <div className="grid sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm font-medium text-[#111111]">
-              {aboutPoints.map((pt, pIdx) => (
-                <div key={`${pIdx}-${pt}`} className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#16794c] shrink-0 mt-0.5" />
-                  <span>{pt}</span>
+
+            <div className="lg:col-span-5 rounded-2xl border border-black/10 bg-[#f3f2ef] p-5 space-y-4">
+              <img
+                src="/assets/aluminium/alu-6063-sections.jpg"
+                alt="A-1 Almino Architectural Aluminium & uPVC Systems"
+                className="w-full h-44 sm:h-48 object-cover rounded-xl bg-white border border-black/5"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="text-xs font-bold text-[#111111]">Official Product Catalogue</div>
+                  <div className="text-[11px] text-[#5b5b58]">20-Page Complete Technical Brochure (PDF)</div>
                 </div>
-              ))}
+                <a
+                  href={b.catalogPdfUrl || '/catalog/A1-Almino-Catalog.pdf'}
+                  download="A1-Almino-Catalog.pdf"
+                  onClick={() => trackEvent('action', 'catalogDownloads')}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#e44620] px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-[#c83916] transition"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Download
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl border border-black/10 bg-[#f3f2ef] p-5 space-y-4">
-            <img
-              src="/assets/photos/hardware-lineup-banner.jpg"
-              alt="A-1 Almino Hardware & Sealants"
-              className="w-full h-36 sm:h-40 object-contain rounded-xl bg-white p-2 border border-black/5"
-            />
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="text-xs font-bold text-[#111111]">Complete Product Brochure</div>
-                <div className="text-[11px] text-[#5b5b58]">20-Page Full Catalog (PDF · 3.1 MB)</div>
-              </div>
-              <a
-                href={b.catalogPdfUrl || '/catalog/A1-Almino-Catalog.pdf'}
-                download="A1-Almino-Catalog.pdf"
-                onClick={() => trackEvent('action', 'catalogDownloads')}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#e44620] px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-[#c83916] transition"
-              >
-                <Download className="h-3.5 w-3.5" />
-                Download
-              </a>
+          {(b.aboutPillars || []).length > 0 && (
+            <div className="grid gap-4 sm:grid-cols-3 border-t border-black/10 pt-6">
+              {b.aboutPillars.map((pillar, idx) => (
+                <div
+                  key={pillar.title}
+                  className="rounded-2xl border border-black/10 bg-[#fafaf9] p-4 sm:p-5 space-y-1.5"
+                >
+                  <div className="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#16794c]">
+                    0{idx + 1} · Quality Commitment
+                  </div>
+                  <h3 className="text-sm font-bold text-[#111111]">{pillar.title}</h3>
+                  <p className="text-xs text-[#5b5b58] leading-relaxed">{pillar.desc}</p>
+                </div>
+              ))}
             </div>
-          </div>
+          )}
         </div>
       </section>
 

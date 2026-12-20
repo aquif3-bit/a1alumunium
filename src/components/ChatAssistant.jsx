@@ -144,8 +144,16 @@ export function ChatAssistant({ onNavigate }) {
       }
     }
 
-    // Category match (Profile, Windows, Hardware, ACP, Machines + material track uPVC/Aluminium)
-    const matTrack = q.includes('upvc') ? 'upvc' : q.includes('alu') ? 'aluminium' : 'all'
+    // Category match (Profiles, Windows, Hardware, ACP, Machines + tracks upvc/aluminium/exterior/interior)
+    const matTrack = q.includes('exterior')
+      ? 'exterior'
+      : q.includes('interior')
+      ? 'interior'
+      : q.includes('upvc')
+      ? 'upvc'
+      : q.includes('alu')
+      ? 'aluminium'
+      : 'all'
     const matchedCat = categories.find(
       (cat) =>
         q.includes(cat.id.toLowerCase()) ||
