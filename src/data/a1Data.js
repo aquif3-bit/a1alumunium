@@ -126,20 +126,21 @@ export const SPLIT_TYPE_LABELS = {
 }
 
 // Structured 5 Product Categories matching client specification & A1-Almino-Catalog.pdf:
-// 1. Profiles (UPVC / Aluminium)
-// 2. Windows (UPVC / Aluminium)
-// 3. Hardware (UPVC / Aluminium)
-// 4. ACP (Exterior / Interior)
-// 5. Machines & Tools (Direct — no sub-split)
+// 1. Profile - UPVC & AL -> UPVC profile & Aluminium profile
+// 2. Windows - UPVC & AL -> UPVC & Alumi. Windows
+// 3. Hardware - UPVC & AL -> UPVC & Aluminium Hardware & Machine
+// 4. ACP - Exterior & Interior -> Exterior & Inter. ACP
+// 5. Machine & Tools -> Machines
 export const PRODUCT_CATEGORIES = [
   {
     id: 'profile',
-    label: 'Profiles',
-    shortLabel: 'Profiles',
-    badge: 'UPVC · Aluminium',
+    label: 'UPVC profile & Aluminium profile',
+    shortLabel: 'Profile',
+    badge: 'UPVC & AL',
+    coverImg: '/assets/profiles/upvc-cutaway-dgu.png',
     hasSplit: true,
     splitOptions: ['upvc', 'aluminium'],
-    splitSubtitle: 'Select UPVC or Aluminium',
+    splitSubtitle: 'UPVC & AL',
     subtitle:
       'Lead-free multi-chamber uPVC extrusion bars, galvanized steel cores, and 6063 architectural aluminium sections for windows, doors, and partitions.',
     subCategories: [
@@ -217,12 +218,13 @@ export const PRODUCT_CATEGORIES = [
   },
   {
     id: 'windows',
-    label: 'Windows & Doors',
+    label: 'UPVC & Alumi. Windows',
     shortLabel: 'Windows',
-    badge: 'UPVC · Aluminium',
+    badge: 'UPVC & AL',
+    coverImg: '/assets/photos/upvc-patio-door-hero.jpg',
     hasSplit: true,
     splitOptions: ['upvc', 'aluminium'],
-    splitSubtitle: 'Select UPVC or Aluminium',
+    splitSubtitle: 'UPVC & AL',
     subtitle:
       'Engineered UPVC and architectural Aluminium sliding windows, DGU casement systems, French patio doors, and ventilation louvers.',
     subCategories: [
@@ -286,12 +288,13 @@ export const PRODUCT_CATEGORIES = [
   },
   {
     id: 'hardware',
-    label: 'Hardware',
+    label: 'UPVC & Aluminium Hardware & Machine',
     shortLabel: 'Hardware',
-    badge: 'UPVC · Aluminium',
+    badge: 'UPVC & AL',
+    coverImg: '/assets/hardware/a1-almino-16mm-upvc-roller.jpg',
     hasSplit: true,
     splitOptions: ['upvc', 'aluminium'],
-    splitSubtitle: 'Select UPVC or Aluminium',
+    splitSubtitle: 'UPVC & AL',
     subtitle:
       'Original A-1 Almino™, Velfit, Euroking, Shailesh & MU architectural hardware — rollers, espags, handles, mortise locks, mesh & silicone.',
     subCategories: [
@@ -376,12 +379,13 @@ export const PRODUCT_CATEGORIES = [
   },
   {
     id: 'acp',
-    label: 'ACP Cladding',
+    label: 'Exterior & Inter. ACP',
     shortLabel: 'ACP',
-    badge: 'Exterior · Interior',
+    badge: 'Exterior & Interior',
+    coverImg: '/assets/acp/exterior-acp-55-colorchart.jpg',
     hasSplit: true,
     splitOptions: ['exterior', 'interior'],
-    splitSubtitle: 'Select Exterior or Interior',
+    splitSubtitle: 'Exterior & Interior',
     subtitle:
       'Weatherproof Exterior facade ACP sheets starting at ₹55/sq.ft alongside high-gloss Marble, Botanical, and Designer Interior ACP series.',
     subCategories: [
@@ -459,12 +463,13 @@ export const PRODUCT_CATEGORIES = [
   },
   {
     id: 'machines',
-    label: 'Machines & Tools',
-    shortLabel: 'Machines & Tools',
-    badge: 'CNC Welders · Cleaners · Tools',
+    label: 'Machines',
+    shortLabel: 'Machine & Tools',
+    badge: 'CNC Welders · Tools',
+    coverImg: '/assets/machines/single-head-welder.jpg',
     hasSplit: false,
     splitOptions: [],
-    splitSubtitle: 'Welders & Fabrication Tools',
+    splitSubtitle: 'CNC & Workshop Tools',
     subtitle:
       'Factory-grade CNC Single-Head, Seamless, and Double-Head uPVC welding machines plus manual welders, water-slot routers & workshop tools.',
     subCategories: [
@@ -539,6 +544,6 @@ export const FAQS = [
   },
   {
     q: 'What are the five main product categories?',
-    a: 'We organize our range into 5 main categories: Profiles (UPVC & Aluminium), Windows (UPVC & Aluminium), Hardware (UPVC & Aluminium), ACP (Exterior & Interior panels from ₹55/sq.ft), and Machines & Tools.',
+    a: 'We organize our range into 5 main categories: UPVC profile & Aluminium profile, UPVC & Alumi. Windows, UPVC & Aluminium Hardware & Machine, Exterior & Inter. ACP (from ₹55/sq.ft), and Machines.',
   },
 ]

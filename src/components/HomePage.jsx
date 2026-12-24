@@ -36,10 +36,6 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
     'Single & Double Head CNC Welding Machines',
   ]
   const certifications = b.certifications || []
-  const [expandedCatId, setExpandedCatId] = useState(categories[0]?.id || 'profile')
-
-  const expandedCategory =
-    categories.find((c) => c.id === expandedCatId && c.hasSplit !== false) || null
 
   const mapGalleryToTarget = (catText = '') => {
     const low = catText.toLowerCase()
@@ -61,11 +57,17 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
   }
 
   const SPLIT_META = {
-    upvc: { label: 'UPVC', accentHover: 'hover:border-[#16794c] hover:bg-[#16794c]' },
-    aluminium: { label: 'Aluminium', accentHover: 'hover:border-[#e44620] hover:bg-[#e44620]' },
-    exterior: { label: 'Exterior', accentHover: 'hover:border-[#e44620] hover:bg-[#e44620]' },
-    interior: { label: 'Interior', accentHover: 'hover:border-[#16794c] hover:bg-[#16794c]' },
+    upvc: { label: 'UPVC', chip: 'hover:bg-[#16794c] hover:text-white hover:border-[#16794c]' },
+    aluminium: { label: 'AL', chip: 'hover:bg-[#e44620] hover:text-white hover:border-[#e44620]' },
+    exterior: { label: 'Exterior', chip: 'hover:bg-[#e44620] hover:text-white hover:border-[#e44620]' },
+    interior: { label: 'Interior', chip: 'hover:bg-[#16794c] hover:text-white hover:border-[#16794c]' },
   }
+
+  const getCategoryItemCount = (cat) =>
+    (cat.subCategories || []).reduce((acc, s) => acc + (s.items?.length || 0), 0)
+
+  const getCategoryCover = (cat) =>
+    cat.coverImg || cat.subCategories?.[0]?.items?.[0]?.img || '/assets/photos/upvc-patio-door-hero.jpg'
 
   // Auto-shuffle spotlight order gently every 6.5s so products feel alive & dynamic
   const [shuffled, setShuffled] = useState(gallery)
@@ -141,161 +143,225 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
             </div>
           </div>
 
-          {/* Right Crisp 5-Tab Product Category Hub (No images — Mobile-First Compact Tabs + uPVC / Aluminium Sliders) */}
-          <div className="lg:col-span-6 space-y-2.5 sm:space-y-3">
-            <div className="flex items-center justify-between px-1">
-              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#5b5b58]">
-                {categories.length} Product Categories
-              </span>
-              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[#e44620]">
-                Tap Any Tab
-              </span>
-            </div>
-
-            <div
-              className={
-                layout.heroTabCols === 'grid-2'
-                  ? 'grid grid-cols-2 gap-2.5'
-                  : layout.heroTabCols === 'grid-3'
-                  ? 'grid grid-cols-2 sm:grid-cols-3 gap-2.5'
-                  : layout.heroTabCols === 'list-1'
-                  ? 'grid grid-cols-1 gap-2'
-                  : 'grid grid-cols-2 sm:grid-cols-6 gap-2 sm:gap-2.5'
-              }
-            >
-              {categories.map((cat, idx) => {
-                const isSplit = cat.hasSplit !== false
-                const isActive = isSplit && expandedCatId === cat.id
-                const isLastOdd =
-                  categories.length % 2 === 1 && idx === categories.length - 1
-                const spanClass =
-                  layout.heroTabCols === 'grid-2'
-                    ? isLastOdd
-                      ? 'col-span-2'
-                      : 'col-span-1'
-                    : layout.heroTabCols === 'grid-3'
-                    ? isLastOdd
-                      ? 'col-span-2 sm:col-span-1'
-                      : 'col-span-1'
-                    : layout.heroTabCols === 'list-1'
-                    ? 'col-span-1'
-                    : idx < 2
-                    ? 'col-span-1 sm:col-span-3'
-                    : isLastOdd
-                    ? 'col-span-2 sm:col-span-2'
-                    : 'col-span-1 sm:col-span-2'
-
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      trackEvent('category', cat.shortLabel || cat.label)
-                      if (!isSplit) {
-                        onOpenCategory?.(cat.id, 'all')
-                      } else {
-                        setExpandedCatId((prev) => (prev === cat.id ? null : cat.id))
-                      }
-                    }}
-                    className={`${spanClass} group min-h-[64px] rounded-xl sm:rounded-2xl border px-3.5 py-3 text-left transition-all flex items-center justify-between gap-2 cursor-pointer ${
-                      isActive
-                        ? 'border-[#e44620] bg-[#111111] text-white ring-2 ring-[#e44620]/25 shadow-md'
-                        : 'border-black/10 bg-[#f3f2ef] text-[#111111] hover:bg-white hover:border-[#e44620]/50 shadow-xs'
-                    }`}
-                  >
-                    <div className="min-w-0 space-y-0.5">
-                      <div className="flex items-center gap-1.5">
-                        <span
-                          className={`font-mono-tech text-[9px] font-bold ${
-                            isActive ? 'text-[#e44620]' : 'text-[#5b5b58]'
-                          }`}
-                        >
-                          0{idx + 1}
-                        </span>
-                        <span
-                          className={`rounded-full px-1.5 py-0.5 text-[8px] font-extrabold uppercase tracking-wider ${
-                            isActive
-                              ? 'bg-[#e44620] text-white'
-                              : 'bg-white text-[#5b5b58] border border-black/10'
-                          }`}
-                        >
-                          {isSplit ? cat.badge || 'UPVC · Alu' : 'Direct'}
-                        </span>
-                      </div>
-                      <div className="text-sm sm:text-base font-bold truncate">
-                        {cat.shortLabel || cat.label}
-                      </div>
-                      <div
-                        className={`text-[10px] truncate ${
-                          isActive ? 'text-white/70' : 'text-[#5b5b58]'
-                        }`}
-                      >
-                        {isSplit
-                          ? cat.splitSubtitle || 'Select Sub-Category'
-                          : 'Welders & Workshop Tools'}
-                      </div>
-                    </div>
-
-                    <ArrowRight
-                      className={`h-4 w-4 shrink-0 transition-transform ${
-                        isActive
-                          ? 'rotate-90 text-[#e44620]'
-                          : 'text-[#5b5b58] group-hover:translate-x-0.5 group-hover:text-[#111111]'
-                      }`}
-                    />
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Dual Mini Slider Drawer (UPVC/Aluminium OR Exterior/Interior) */}
-            {expandedCategory && (
-              <div className="rounded-2xl border border-[#e44620]/35 bg-[#f3f2ef] p-2.5 sm:p-3 transition-all shadow-xs">
-                <div className="flex items-center justify-between mb-2 px-1">
-                  <span className="text-[11px] font-bold text-[#111111]">
-                    Open <span className="text-[#e44620]">{expandedCategory.shortLabel}</span> By Type:
+          {/* Right Featured Architectural Showcase Card */}
+          <div className="lg:col-span-6">
+            <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-[#111111] shadow-lg">
+              <div className="relative h-[260px] sm:h-[340px] w-full overflow-hidden">
+                <img
+                  src="/assets/photos/upvc-patio-door-hero.jpg"
+                  alt="A-1 Almino Architectural uPVC & Aluminium Systems"
+                  className="h-full w-full object-cover opacity-85"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/30 to-transparent" />
+                <div className="absolute left-4 right-4 top-4 flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#111111]">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#16794c]" />
+                    <span>{b.isoStandard}</span>
                   </span>
-                  <span className="font-mono-tech text-[9px] uppercase tracking-wider text-[#5b5b58]">
-                    Tap to View
+                  <span className="rounded-full bg-[#e44620] px-3 py-1 font-mono-tech text-[10px] font-bold uppercase tracking-wider text-white">
+                    TM {b.trademarkNo}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
-                  {(expandedCategory.splitOptions?.length
-                    ? expandedCategory.splitOptions
-                    : ['upvc', 'aluminium']
-                  ).map((optKey) => {
-                    const meta = SPLIT_META[optKey] || {
-                      label: optKey,
-                      accentHover: 'hover:border-[#111111] hover:bg-[#111111]',
-                    }
-                    return (
-                      <button
-                        key={optKey}
-                        type="button"
-                        onClick={() => onOpenCategory?.(expandedCategory.id, optKey)}
-                        className={`group min-h-[48px] rounded-xl border border-black/10 bg-white px-3 sm:px-3.5 py-2.5 text-left ${meta.accentHover} hover:text-white transition cursor-pointer flex items-center justify-between gap-1.5 shadow-xs`}
-                      >
-                        <div className="min-w-0">
-                          <div className="text-xs sm:text-sm font-extrabold">{meta.label}</div>
-                          <div className="text-[10px] opacity-75 truncate">
-                            {expandedCategory.shortLabel} · {meta.label}
-                          </div>
-                        </div>
-                        <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
-                      </button>
-                    )
-                  })}
+                <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3 text-white">
+                  <div>
+                    <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-white/70">
+                      Architectural Systems · Ranchi
+                    </div>
+                    <div className="font-display text-xl sm:text-2xl font-bold leading-tight mt-0.5">
+                      {b.brandName} Complete Range
+                    </div>
+                  </div>
+                  <a
+                    href="#product-categories"
+                    className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#e44620] hover:text-white transition"
+                  >
+                    <span>5 Categories</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
-            )}
+              <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-[#181817] text-center text-white">
+                <div className="px-3 py-3.5">
+                  <div className="font-display text-lg sm:text-xl font-bold text-white">5</div>
+                  <div className="text-[10px] font-medium uppercase tracking-wider text-white/60">
+                    Categories
+                  </div>
+                </div>
+                <div className="px-3 py-3.5">
+                  <div className="font-display text-lg sm:text-xl font-bold text-[#e44620]">₹55+</div>
+                  <div className="text-[10px] font-medium uppercase tracking-wider text-white/60">
+                    ACP / sq.ft
+                  </div>
+                </div>
+                <div className="px-3 py-3.5">
+                  <div className="font-display text-lg sm:text-xl font-bold text-white">6063</div>
+                  <div className="text-[10px] font-medium uppercase tracking-wider text-white/60">
+                    Alloy Grade
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. AUTO-MOVING & AUTO-SHUFFLING PRODUCT GALLERY RIGHT BELOW BANNER */}
+      {/* 2. SECTION - 2: 5 REDESIGNED PRODUCT CATEGORY BOXES (ALL LINKED TO PRODUCT CATEGORY) */}
+      <section
+        id="product-categories"
+        data-track-section="Section 2 - 5 Product Categories"
+        className="py-12 sm:py-16 px-4 sm:px-8 bg-[#f3f2ef] border-b border-black/10"
+      >
+        <div className="mx-auto max-w-[1240px] space-y-7 sm:space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] font-bold uppercase tracking-[0.16em] text-[#e44620]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#e44620]" />
+                <span>Section 02 · Product Categories</span>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111111]">
+                Browse By Product Category
+              </h2>
+              <p className="text-sm text-[#5b5b58] max-w-2xl">
+                Five dedicated categories — select any box to open its full specification catalog or jump directly to UPVC, AL, Exterior, or Interior.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onNavigatePage?.('products')}
+              className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#111111] hover:border-[#e44620] hover:text-[#e44620] transition cursor-pointer"
+            >
+              <span>View All Categories</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {/* 5 Linked Boxes — Crisp 2-on-top + 3-below Bento Grid on Desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
+            {categories.map((cat, idx) => {
+              const isSplit = cat.hasSplit !== false
+              const itemCount = getCategoryItemCount(cat)
+              const coverImg = getCategoryCover(cat)
+              const spanClass =
+                idx < 2
+                  ? 'lg:col-span-3'
+                  : idx === 4
+                  ? 'sm:col-span-2 lg:col-span-2'
+                  : 'lg:col-span-2'
+
+              return (
+                <div
+                  key={cat.id}
+                  onClick={() => {
+                    trackEvent('category', cat.label)
+                    onOpenCategory?.(cat.id, 'all')
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      trackEvent('category', cat.label)
+                      onOpenCategory?.(cat.id, 'all')
+                    }
+                  }}
+                  className={`${spanClass} group relative overflow-hidden rounded-3xl border border-black/10 bg-white shadow-xs hover:shadow-xl hover:border-[#e44620] transition-all duration-300 cursor-pointer flex flex-col`}
+                >
+                  {/* Visual Banner */}
+                  <div className={`relative w-full overflow-hidden bg-[#111111] ${idx < 2 ? 'h-48 sm:h-56' : 'h-44 sm:h-48'}`}>
+                    <img
+                      src={coverImg}
+                      alt={cat.label}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-95"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/80 via-[#111111]/20 to-transparent" />
+
+                    <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center justify-center rounded-full bg-[#111111]/90 px-3 py-1 font-mono-tech text-[11px] font-bold text-white backdrop-blur-xs">
+                        0{idx + 1}
+                      </span>
+                      <span className="rounded-full bg-white/95 px-3 py-1 font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#111111] shadow-xs">
+                        {itemCount} Items
+                      </span>
+                    </div>
+
+                    <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2">
+                      <span className="rounded-full bg-[#e44620] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                        {cat.badge || (isSplit ? cat.splitSubtitle : 'Direct')}
+                      </span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#111111] transition-colors group-hover:bg-[#e44620] group-hover:text-white shadow-sm">
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Box Title, Linked Category Label & Direct Sub-Type Chips */}
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                    <div className="space-y-1.5">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-[#111111] group-hover:text-[#e44620] transition-colors leading-tight">
+                        {cat.shortLabel || cat.label}
+                        {isSplit && (
+                          <span className="text-[#5b5b58] font-medium text-base sm:text-lg">
+                            {' '}— {cat.splitSubtitle || cat.badge}
+                          </span>
+                        )}
+                      </h3>
+                      <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#16794c]">
+                        {cat.label}
+                      </p>
+                      <p className="text-xs sm:text-sm text-[#5b5b58] line-clamp-2 leading-relaxed pt-0.5">
+                        {cat.subtitle}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/10 pt-3.5">
+                      {isSplit ? (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {(cat.splitOptions || []).map((optKey) => {
+                            const meta = SPLIT_META[optKey] || {
+                              label: optKey,
+                              chip: 'hover:bg-[#111111] hover:text-white hover:border-[#111111]',
+                            }
+                            return (
+                              <button
+                                key={optKey}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  trackEvent('category', `${cat.shortLabel} - ${meta.label}`)
+                                  onOpenCategory?.(cat.id, optKey)
+                                }}
+                                className={`rounded-full border border-black/15 bg-[#fafaf9] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#111111] transition cursor-pointer ${meta.chip}`}
+                              >
+                                {meta.label}
+                              </button>
+                            )
+                          })}
+                        </div>
+                      ) : (
+                        <span className="rounded-full border border-black/10 bg-[#fafaf9] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#5b5b58]">
+                          Welders &amp; Tools
+                        </span>
+                      )}
+
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#111111] group-hover:text-[#e44620] transition-colors">
+                        <span>Open</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. AUTO-MOVING & AUTO-SHUFFLING PRODUCT GALLERY */}
       <section
         data-track-section="Running Product Gallery"
-        className="gallery-wrap py-10 sm:py-14 bg-[#f3f2ef] border-b border-black/10 overflow-hidden"
+        className="gallery-wrap py-10 sm:py-14 bg-[#fafaf9] border-b border-black/10 overflow-hidden"
       >
         <div className="mx-auto max-w-[1240px] px-4 sm:px-8 mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>

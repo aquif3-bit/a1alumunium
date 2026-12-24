@@ -79,7 +79,7 @@ export function ProductsPage({
               Products &amp; Sub-Categories
             </h1>
             <p className="max-w-2xl text-sm sm:text-base text-[#5b5b58]">
-              Select any of our <strong>5 main categories</strong> (Profiles, Windows, Hardware, ACP, or Machines &amp; Tools), then choose <strong>UPVC / Aluminium</strong> or <strong>Exterior / Interior</strong> to inspect catalogue specifications.
+              Select any of our <strong>5 product categories</strong> — <strong>UPVC profile &amp; Aluminium profile</strong>, <strong>UPVC &amp; Alumi. Windows</strong>, <strong>UPVC &amp; Aluminium Hardware &amp; Machine</strong>, <strong>Exterior &amp; Inter. ACP</strong>, or <strong>Machines</strong>.
             </p>
           </div>
 
@@ -132,8 +132,8 @@ export function ProductsPage({
                   <Layers className={`h-4 w-4 ${isSelected ? 'text-white/75' : 'text-[#5b5b58]'}`} />
                 </div>
                 <div className="mt-3">
-                  <h2 className="font-display text-xl sm:text-2xl font-bold">
-                    {cat.shortLabel || cat.label}
+                  <h2 className="font-display text-base sm:text-lg font-bold leading-snug">
+                    {cat.label}
                   </h2>
                   <p
                     className={`text-[11px] mt-1 line-clamp-2 leading-snug ${
