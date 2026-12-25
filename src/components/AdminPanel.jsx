@@ -2146,7 +2146,7 @@ export function AdminPanel({ onExitAdmin }) {
                       id: `gal-${Date.now()}`,
                       title: 'New Product Highlight',
                       category: 'ACP',
-                      price: 'From ₹55 / sq.ft',
+                      price: 'Starting ₹55 / sq.ft',
                       img: '/assets/acp/royal-champagne-101.png',
                     })
                     setDraft({ ...draft, movingGallery: next })

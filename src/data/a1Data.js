@@ -331,7 +331,7 @@ export const PRODUCT_CATEGORIES = [
             code: 'EK-WP789',
             name: 'Euroking WP-789 Neutral Silicone & PU Foam',
             spec: 'Weatherproof Neutral Silicone + 750ml High-Expansion PU Foam',
-            price: '₹88 / pc',
+            price: 'Starting ₹88 / pc',
             img: '/assets/hardware/ldrop-euroking-silicone-rates.jpg',
           },
           {
@@ -366,7 +366,7 @@ export const PRODUCT_CATEGORIES = [
             code: 'L-DROP-6',
             name: '6" Premium L-Drop Latch & Frame Fixing Anchors',
             spec: 'Stainless Plate with Strike Keeper, SDS Screws & VHB Tapes',
-            price: '₹32.50 / pc',
+            price: 'Starting ₹32.50 / pc',
             img: '/assets/hardware/sds-csk-screws.png',
           },
           {
@@ -396,20 +396,20 @@ export const PRODUCT_CATEGORIES = [
       {
         id: 'acp-exterior',
         type: 'exterior',
-        label: 'Exterior Facade ACP Panels (From ₹55 / sq.ft)',
+        label: 'Exterior Facade ACP Panels (Starting ₹55 / sq.ft)',
         items: [
           {
             code: 'ACP-55-EXT',
             name: 'Exterior Solid & Glossy ACP Panels (20+ Shades)',
             spec: 'Orange, Signal Blue, Bright Silver, Glossy Black/White, Burgundy',
-            price: '₹55 / sq.ft.',
+            price: 'Starting ₹55 / sq.ft.',
             img: '/assets/acp/exterior-acp-55-colorchart.jpg',
           },
           {
             code: 'ACP-WALNUT',
             name: 'Royal Teak, Baltic Pine & Walnut Woodgrain ACP',
             spec: 'ISO 9001:2015 6063 Alloy · Termite Proof & Weather Resistant',
-            price: '₹55+ / sq.ft.',
+            price: 'Starting ₹55 / sq.ft.',
             img: '/assets/acp/acp-walnut-woodgrain.jpg',
           },
           {
@@ -522,7 +522,7 @@ export const PRODUCT_CATEGORIES = [
 export const MOVING_GALLERY_PHOTOS = [
   { id: 'mg-1', title: '5-Chamber UPVC Profile', category: 'Profiles · UPVC', price: 'GI Steel Core', img: '/assets/profiles/upvc-cutaway-dgu.png' },
   { id: 'mg-2', title: '6063 Aluminium Sections', category: 'Profiles · Aluminium', price: 'Black / Silver / Bronze', img: '/assets/aluminium/alu-6063-sections.jpg' },
-  { id: 'mg-3', title: 'Exterior ACP Panels', category: 'ACP · Exterior', price: '₹55 / sq.ft.', img: '/assets/acp/exterior-acp-55-colorchart.jpg' },
+  { id: 'mg-3', title: 'Exterior ACP Panels', category: 'ACP · Exterior', price: 'Starting ₹55 / sq.ft.', img: '/assets/acp/exterior-acp-55-colorchart.jpg' },
   { id: 'mg-4', title: 'Slimline Aluminium Sliding', category: 'Windows · Aluminium', price: '3-Track Slim', img: '/assets/aluminium/alu-slimline-sliding.jpg' },
   { id: 'mg-5', title: 'A-1 Almino™ 16mm Roller', category: 'Hardware · UPVC', price: 'Noise Free', img: '/assets/hardware/a1-almino-16mm-upvc-roller.jpg' },
   { id: 'mg-6', title: 'Black Gold Marble ACP', category: 'ACP · Interior', price: 'Interior Gloss', img: '/assets/acp/acp-black-gold-marble.jpg' },
@@ -549,6 +549,6 @@ export const FAQS = [
   },
   {
     q: 'What are the five main product categories?',
-    a: 'We organize our range into 5 main categories: UPVC profile & Aluminium profile, UPVC & Alumi. Windows, UPVC & Aluminium Hardware & Machine, Exterior & Inter. ACP (from ₹55/sq.ft), and Machines.',
+    a: 'We organize our range into 5 main categories: UPVC profile & Aluminium profile, UPVC & Alumi. Windows, UPVC & Aluminium Hardware & Machine, Exterior & Inter. ACP (starting ₹55/sq.ft), and Machines.',
   },
 ]

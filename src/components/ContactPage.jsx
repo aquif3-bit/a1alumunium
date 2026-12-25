@@ -158,7 +158,7 @@ export function ContactPage() {
                     className="w-full rounded-xl border border-black/15 bg-[#fafaf9] px-4 py-3 text-sm text-[#111111] focus:border-[#e44620] focus:outline-none"
                   >
                     <option>uPVC Profiles &amp; GI Steel</option>
-                    <option>Aluminium Systems &amp; ACP Cladding (₹55+/sq.ft)</option>
+                    <option>Aluminium Systems &amp; ACP Cladding (Starting ₹55/sq.ft)</option>
                     <option>Hardware, Velfit Latches, Rollers &amp; Silicone</option>
                     <option>uPVC Corner Welding Machines &amp; Tools</option>
                     <option>Complete Dealership / Site Estimate</option>

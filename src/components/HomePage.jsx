@@ -30,7 +30,7 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
   const layout = b.layout || {}
   const aboutPoints = b.aboutPoints || [
     '60 Casement & 55/80/90 Sliding uPVC Series',
-    'Exterior & 3D Designer ACP Panels (from ₹55/sq.ft)',
+    'Exterior & 3D Designer ACP Panels (starting ₹55/sq.ft)',
     'Velfit, Shailesh & Euroking Genuine Hardware',
     'Single & Double Head CNC Welding Machines',
   ]

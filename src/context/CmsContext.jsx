@@ -6,20 +6,20 @@ import {
   PRODUCT_CATEGORIES,
 } from '../data/a1Data'
 
-const CMS_STORAGE_KEY = 'a1_almino_cms_v7'
-const CMS_SCHEMA_VERSION = 7
+const CMS_STORAGE_KEY = 'a1_almino_cms_v8'
+const CMS_SCHEMA_VERSION = 8
 const ANALYTICS_STORAGE_KEY = 'a1_almino_analytics_v1'
 
 export const DEFAULT_AI_CONFIG = {
   botName: 'A1 AI',
   subtitle: 'Instant Help · Click any link to view on site',
   welcomeText:
-    'Namaste! I am A1 AI for A-One Aluminium & Fabrication (Bariatu, Ranchi).\n\nExplore our 5 categories: Profiles, Windows, Hardware (UPVC & Aluminium), ACP (Exterior & Interior), and Machines & Tools — or ask about ACP ₹55/sq.ft rates, showroom map, or PDF download:',
+    'Namaste! I am A1 AI for A-One Aluminium & Fabrication (Bariatu, Ranchi).\n\nExplore our 5 categories: Profiles, Windows, Hardware (UPVC & Aluminium), ACP (Exterior & Interior), and Machines & Tools — or ask about ACP starting ₹55/sq.ft rates, showroom map, or PDF download:',
   quickChips: [
     'Profiles (UPVC & Aluminium)',
     'Windows & Patio Doors',
     'Hardware, Locks & Silicone',
-    'ACP Exterior ₹55/sq.ft',
+    'ACP Exterior Starting ₹55/sq.ft',
     'ACP Interior Marble & 3D',
     'Machines & Tools',
     'Bariatu Address & Map',
