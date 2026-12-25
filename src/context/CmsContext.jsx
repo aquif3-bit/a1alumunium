@@ -6,8 +6,8 @@ import {
   PRODUCT_CATEGORIES,
 } from '../data/a1Data'
 
-const CMS_STORAGE_KEY = 'a1_almino_cms_v9'
-const CMS_SCHEMA_VERSION = 9
+const CMS_STORAGE_KEY = 'a1_almino_cms_v10'
+const CMS_SCHEMA_VERSION = 10
 const ANALYTICS_STORAGE_KEY = 'a1_almino_analytics_v1'
 
 export const DEFAULT_AI_CONFIG = {
@@ -182,10 +182,16 @@ export function CmsProvider({ children }) {
 
   useEffect(() => {
     let cancelled = false
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    if (!isLocalHost) return
+
     async function hydrate() {
       try {
         const res = await fetch('/api/cms')
-        if (res.ok) {
+        const ct = res.headers.get('content-type') || ''
+        if (res.ok && ct.includes('application/json')) {
           const json = await res.json()
           if (!cancelled && json?.data?.schemaVersion === CMS_SCHEMA_VERSION && json?.data?.categories?.length) {
             const merged = { ...createDefaultCms(), ...json.data }
@@ -212,6 +218,10 @@ export function CmsProvider({ children }) {
       ...extra,
     }
     updateLocalAnalytics(evt)
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    if (!isLocalHost) return
     fetch('/api/analytics/event', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

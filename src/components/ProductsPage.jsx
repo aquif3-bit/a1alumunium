@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Download, Layers, MessageCircle, Play, Search, ZoomIn } from 'lucide-react'
+import { Download, MessageCircle, Play, Search, ZoomIn } from 'lucide-react'
 import { getWhatsAppUrl } from '../data/a1Data'
 import { useCms } from '../context/CmsContext'
 
@@ -97,10 +97,11 @@ export function ProductsPage({
       </section>
 
       <div className="mx-auto max-w-[1240px] px-3.5 sm:px-8 pt-5 sm:pt-8 space-y-4 sm:space-y-6">
-        {/* 5 Main Category Selector Cards */}
+        {/* 5 Main Category Selector Cards — With Aligned Category Images */}
         <div className="grid gap-2 sm:gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
           {categories.map((cat, idx) => {
             const isSelected = cat.id === selectedCat?.id
+            const thumbImg = cat.coverImg || cat.subCategories?.[0]?.items?.[0]?.img
             return (
               <button
                 key={cat.id}
@@ -112,28 +113,40 @@ export function ProductsPage({
                 }}
                 className={`${
                   idx === 4 && categories.length === 5 ? 'col-span-2 sm:col-span-1' : ''
-                } rounded-xl sm:rounded-2xl border p-3 sm:p-4 text-left transition cursor-pointer flex flex-col justify-between ${
+                } group overflow-hidden rounded-xl sm:rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between ${
                   isSelected
-                    ? 'border-[#111111] bg-[#111111] text-white shadow-md'
+                    ? 'border-[#e44620] bg-[#111111] text-white ring-2 ring-[#e44620]/25 shadow-md'
                     : 'border-black/10 bg-white text-[#111111] hover:border-[#e44620]'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`rounded-full px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider font-mono-tech ${
-                      isSelected ? 'bg-[#e44620] text-white' : 'bg-[#f3f2ef] text-[#5b5b58]'
+                {thumbImg && (
+                  <div
+                    className={`relative h-20 sm:h-24 w-full overflow-hidden border-b border-black/10 ${
+                      cat.coverFit === 'contain' ? 'bg-white' : 'bg-[#f3f2ef]'
                     }`}
                   >
-                    0{idx + 1}
-                  </span>
-                  <Layers className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${isSelected ? 'text-white/75' : 'text-[#5b5b58]'}`} />
-                </div>
-                <div className="mt-2 sm:mt-3">
-                  <h2 className="font-display text-sm sm:text-lg font-bold leading-snug">
+                    <img
+                      src={thumbImg}
+                      alt={cat.label}
+                      className={`h-full w-full transition-transform duration-300 group-hover:scale-105 ${
+                        cat.coverFit === 'contain' ? 'object-contain p-1.5' : 'object-cover object-center'
+                      }`}
+                    />
+                    <span
+                      className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider font-mono-tech ${
+                        isSelected ? 'bg-[#e44620] text-white' : 'bg-[#111111]/85 text-white'
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                  </div>
+                )}
+                <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between">
+                  <h2 className="font-display text-xs sm:text-sm font-bold leading-snug">
                     {cat.label}
                   </h2>
                   <p
-                    className={`text-[10px] sm:text-[11px] mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2 leading-snug ${
+                    className={`text-[10px] sm:text-[11px] mt-0.5 line-clamp-1 leading-snug ${
                       isSelected ? 'text-white/75' : 'text-[#5b5b58]'
                     }`}
                   >
@@ -202,18 +215,26 @@ export function ProductsPage({
             </button>
             {subCategories.map((sub) => {
               const active = selectedSub?.id === sub.id
+              const subThumb = sub.items?.[0]?.img
               return (
                 <button
                   key={sub.id}
                   type="button"
                   onClick={() => onSubChange?.(sub.id)}
-                  className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition ${
+                  className={`shrink-0 inline-flex items-center gap-2 rounded-full pl-1.5 pr-4 py-1.5 text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
                     active
                       ? 'bg-[#e44620] text-white'
                       : 'bg-[#f3f2ef] text-[#5b5b58] hover:text-[#111111]'
                   }`}
                 >
-                  {sub.label}
+                  {subThumb && (
+                    <img
+                      src={subThumb}
+                      alt={sub.label}
+                      className="h-6 w-6 rounded-full object-cover bg-white border border-black/10 shrink-0"
+                    />
+                  )}
+                  <span>{sub.label}</span>
                 </button>
               )
             })}
@@ -283,7 +304,7 @@ export function ProductsPage({
                         <img
                           src={item.img}
                           alt={item.name}
-                          loading="lazy"
+                          decoding="async"
                           className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
                             item.fit === 'contain' ? 'object-contain bg-white p-2' : 'object-cover'
                           }`}
