@@ -119,10 +119,41 @@
   scrollbar-width: none;
 }
 
+@keyframes catProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.cat-auto-bar {
+  transform-origin: left center;
+  animation: catProgress 2.8s linear forwards;
+}
+
+@keyframes catPreviewFade {
+  from {
+    opacity: 0.45;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cat-preview-enter {
+  animation: catPreviewFade 0.42s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gallery-track-left,
   .gallery-track-right,
-  .live-dot {
+  .live-dot,
+  .cat-auto-bar,
+  .cat-preview-enter {
     animation: none !important;
   }
   html {

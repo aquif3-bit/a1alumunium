@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   Award,
@@ -36,11 +36,42 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
   ]
   const certifications = b.certifications || []
   const [selectedCatId, setSelectedCatId] = useState(categories[0]?.id || 'profile')
+  const [isCatPaused, setIsCatPaused] = useState(false)
+  const [catTick, setCatTick] = useState(0)
+  const catStripRef = useRef(null)
+  const catCardRefs = useRef({})
+  const heroCategories = categories.slice(0, 5)
   const selectedCatIdx = Math.max(
     0,
-    categories.findIndex((c) => c.id === selectedCatId)
+    heroCategories.findIndex((c) => c.id === selectedCatId)
   )
-  const selectedCat = categories[selectedCatIdx] || categories[0]
+  const selectedCat = heroCategories[selectedCatIdx] || heroCategories[0]
+
+  // Auto-cycle through the 5 product categories every 2.8s (pauses on hover/touch)
+  useEffect(() => {
+    if (isCatPaused || heroCategories.length <= 1) return
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+    const timer = setInterval(() => {
+      setSelectedCatId((prev) => {
+        const curIdx = heroCategories.findIndex((c) => c.id === prev)
+        const nextIdx = (curIdx + 1) % heroCategories.length
+        return heroCategories[nextIdx].id
+      })
+      setCatTick((t) => t + 1)
+    }, 2800)
+    return () => clearInterval(timer)
+  }, [isCatPaused, heroCategories, catTick])
+
+  // Gently center the active category card inside the mobile horizontal strip ONLY (never scrolls page vertically)
+  useEffect(() => {
+    const strip = catStripRef.current
+    const activeEl = catCardRefs.current[selectedCatId]
+    if (!strip || !activeEl || strip.scrollWidth <= strip.clientWidth + 2) return
+    const targetLeft = activeEl.offsetLeft - (strip.clientWidth - activeEl.offsetWidth) / 2
+    strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' })
+  }, [selectedCatId])
 
   const mapGalleryToTarget = (catText = '') => {
     const low = catText.toLowerCase()
@@ -67,9 +98,6 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
     exterior: { label: 'Exterior', chip: 'hover:bg-[#e44620] hover:text-white hover:border-[#e44620]' },
     interior: { label: 'Interior', chip: 'hover:bg-[#16794c] hover:text-white hover:border-[#16794c]' },
   }
-
-  const getCategoryItemCount = (cat) =>
-    (cat.subCategories || []).reduce((acc, s) => acc + (s.items?.length || 0), 0)
 
   const getCategoryCover = (cat) =>
     cat.coverImg || cat.subCategories?.[0]?.items?.[0]?.img || '/assets/aluminium/alu-slimline-sliding.jpg'
@@ -146,25 +174,39 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
             </div>
           </div>
 
-          {/* Right Main Visual: Browse By Product Categories (5 Cards in 1 Line + Enlarged Interactive Preview) */}
-          <div id="product-categories" data-track-section="Browse By Product Categories" className="lg:col-span-6 space-y-2.5 sm:space-y-3 min-w-0">
+          {/* Right Main Visual: Browse By Product Categories (5 Enlarged Cards in 1 Line + Auto-Cycling Preview) */}
+          <div
+            id="product-categories"
+            data-track-section="Browse By Product Categories"
+            onMouseEnter={() => setIsCatPaused(true)}
+            onMouseLeave={() => setIsCatPaused(false)}
+            onTouchStart={() => setIsCatPaused(true)}
+            onTouchEnd={() => setIsCatPaused(false)}
+            className="lg:col-span-6 space-y-2.5 sm:space-y-3.5 min-w-0"
+          >
             <div className="flex items-center justify-between gap-2 px-0.5">
               <div className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#e44620]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#e44620]" />
                 <span>Browse By Product Categories</span>
               </div>
               <span className="font-mono-tech text-[9px] sm:text-[10px] uppercase tracking-wider text-[#5b5b58] whitespace-nowrap">
-                Tap Preview → Open
+                {isCatPaused ? 'Paused · Tap to Open' : 'Auto · Tap to Open'}
               </span>
             </div>
 
-            {/* 5 Small Category Cards Placed in ONE Single Horizontal Line */}
-            <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
-              {categories.slice(0, 5).map((cat, idx) => {
+            {/* 5 Larger, Readable Category Cards in ONE Single Horizontal Line */}
+            <div
+              ref={catStripRef}
+              className="flex sm:grid sm:grid-cols-5 gap-2 sm:gap-2.5 overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory px-0.5 py-1"
+            >
+              {heroCategories.map((cat, idx) => {
                 const isActive = cat.id === selectedCat?.id
                 return (
                   <button
                     key={cat.id}
+                    ref={(el) => {
+                      if (el) catCardRefs.current[cat.id] = el
+                    }}
                     type="button"
                     onClick={() => {
                       if (isActive) {
@@ -172,10 +214,11 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
                         onOpenCategory?.(cat.id, 'all')
                       } else {
                         setSelectedCatId(cat.id)
+                        setCatTick((t) => t + 1)
                       }
                     }}
                     aria-pressed={isActive}
-                    className={`group rounded-xl sm:rounded-2xl border p-1 sm:p-1.5 text-center transition-all cursor-pointer flex flex-col items-center gap-1 sm:gap-1.5 min-w-0 ${
+                    className={`group relative overflow-hidden snap-center w-[92px] min-[400px]:w-[100px] sm:w-auto shrink-0 rounded-xl sm:rounded-2xl border p-1.5 sm:p-2 text-center transition-all duration-300 cursor-pointer flex flex-col items-center gap-1.5 min-w-0 ${
                       isActive
                         ? 'border-[#e44620] bg-[#111111] text-white ring-2 ring-[#e44620]/30 shadow-md -translate-y-0.5'
                         : 'border-black/10 bg-[#f3f2ef] text-[#111111] hover:border-[#e44620]/60 hover:bg-white shadow-xs'
@@ -188,16 +231,22 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
                         className={`h-full w-full transition-transform duration-300 group-hover:scale-105 ${getCategoryFitClass(cat)}`}
                       />
                       <span
-                        className={`absolute left-1 top-1 rounded-full px-1 py-px font-mono-tech text-[7px] sm:text-[8px] font-bold leading-none ${
-                          isActive ? 'bg-[#e44620] text-white' : 'bg-[#111111]/80 text-white'
+                        className={`absolute left-1 top-1 rounded-full px-1.5 py-0.5 font-mono-tech text-[8px] font-bold leading-none ${
+                          isActive ? 'bg-[#e44620] text-white' : 'bg-[#111111]/85 text-white'
                         }`}
                       >
                         0{idx + 1}
                       </span>
                     </div>
-                    <span className="w-full truncate text-[9px] min-[400px]:text-[10px] sm:text-[11px] font-bold leading-tight px-0.5 pb-0.5">
+                    <span className="w-full truncate text-[11px] sm:text-xs font-bold leading-tight px-0.5 pb-0.5">
                       {getShortTabName(cat)}
                     </span>
+                    {isActive && !isCatPaused && (
+                      <span
+                        key={`bar-${cat.id}-${catTick}`}
+                        className="cat-auto-bar absolute inset-x-0 bottom-0 h-[3px] bg-[#e44620]"
+                      />
+                    )}
                   </button>
                 )
               })}
@@ -222,15 +271,15 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
                 className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-black/10 bg-white shadow-md hover:shadow-xl hover:border-[#e44620] transition-all cursor-pointer"
               >
                 <div
-                  className={`relative h-[195px] sm:h-[260px] w-full overflow-hidden ${
+                  className={`relative h-[205px] sm:h-[265px] w-full overflow-hidden ${
                     selectedCat.coverFit === 'contain' ? 'bg-white' : 'bg-[#111111]'
                   }`}
                 >
                   <img
-                    key={selectedCat.id}
+                    key={`${selectedCat.id}-${catTick}`}
                     src={getCategoryCover(selectedCat)}
                     alt={selectedCat.label}
-                    className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                    className={`cat-preview-enter h-full w-full transition-transform duration-500 group-hover:scale-105 ${
                       selectedCat.coverFit === 'contain'
                         ? 'object-contain p-3 sm:p-4'
                         : 'object-cover object-center'
@@ -246,9 +295,6 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
                   <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#111111]/90 px-2.5 py-0.5 font-mono-tech text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-xs">
                       0{selectedCatIdx + 1} · {selectedCat.badge}
-                    </span>
-                    <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono-tech text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#111111] shadow-xs">
-                      {getCategoryItemCount(selectedCat)} Items
                     </span>
                   </div>
                   <div className="absolute bottom-2.5 left-3 right-3 flex items-end justify-between gap-2 text-white">

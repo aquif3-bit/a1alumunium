@@ -101,10 +101,6 @@ export function ProductsPage({
         <div className="grid gap-2 sm:gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
           {categories.map((cat, idx) => {
             const isSelected = cat.id === selectedCat?.id
-            const itemCount = (cat.subCategories || []).reduce(
-              (acc, s) => acc + (s.items?.length || 0),
-              0
-            )
             return (
               <button
                 key={cat.id}
@@ -124,11 +120,11 @@ export function ProductsPage({
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`rounded-full px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider ${
+                    className={`rounded-full px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider font-mono-tech ${
                       isSelected ? 'bg-[#e44620] text-white' : 'bg-[#f3f2ef] text-[#5b5b58]'
                     }`}
                   >
-                    {itemCount} Items
+                    0{idx + 1}
                   </span>
                   <Layers className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${isSelected ? 'text-white/75' : 'text-[#5b5b58]'}`} />
                 </div>
@@ -242,9 +238,6 @@ export function ProductsPage({
               <h3 className="font-display text-xl sm:text-2xl font-bold text-[#111111]">
                 {sub.label}
               </h3>
-              <span className="font-mono-tech text-xs text-[#5b5b58]">
-                {sub.items.length} products
-              </span>
             </div>
 
             {sub.items.length === 0 ? (
