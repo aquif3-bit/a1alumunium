@@ -194,7 +194,7 @@ export default function App() {
         }}
       />
 
-      {/* Exact 3-Button Bottom Floating Dock: WhatsApp · Call · Ask AI */}
+      {/* 4-Button Bottom Floating Dock: WhatsApp · Call · Location · Ask AI */}
       <ChatAssistant onNavigate={handleChatNavigate} />
     </div>
   )

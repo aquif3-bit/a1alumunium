@@ -70,15 +70,15 @@ export function ProductsPage({
     <div data-track-section="Products Page" className="bg-[#fafaf9] text-[#111111] pb-24">
       {/* Top Products Header + Standard Catalog Download */}
       <section className="border-b border-black/10 bg-white grid-dots-light">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-8 py-10 sm:py-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-3">
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#e44620]">
+        <div className="mx-auto max-w-[1240px] px-3.5 sm:px-8 py-6 sm:py-14 flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+          <div className="space-y-2 sm:space-y-3">
+            <span className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#e44620]">
               Complete Range · {b.brandName}
             </span>
-            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#111111]">
+            <h1 className="font-display text-2xl sm:text-5xl font-bold tracking-tight text-[#111111]">
               Products &amp; Sub-Categories
             </h1>
-            <p className="max-w-2xl text-sm sm:text-base text-[#5b5b58]">
+            <p className="max-w-2xl text-xs sm:text-base text-[#5b5b58] leading-snug sm:leading-relaxed">
               Select any of our <strong>5 product categories</strong> — <strong>UPVC profile &amp; Aluminium profile</strong>, <strong>UPVC &amp; Alumi. Windows</strong>, <strong>UPVC &amp; Aluminium Hardware &amp; Machine</strong>, <strong>Exterior &amp; Inter. ACP</strong>, or <strong>Machines</strong>.
             </p>
           </div>
@@ -87,17 +87,18 @@ export function ProductsPage({
             href={b.catalogPdfUrl || '/catalog/A1-Almino-Catalog.pdf'}
             download="A1-Almino-Catalog.pdf"
             onClick={() => trackEvent('action', 'catalogDownloads')}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#e44620] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-sm hover:bg-[#c83916] transition self-start lg:self-auto"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#e44620] px-4 sm:px-6 py-2.5 sm:py-3.5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-white whitespace-nowrap shadow-sm hover:bg-[#c83916] transition self-start lg:self-auto"
           >
-            <Download className="h-4 w-4" />
-            <span>Download Full Product Catalog (PDF)</span>
+            <Download className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <span className="sm:hidden">Download Catalog (PDF)</span>
+            <span className="hidden sm:inline">Download Full Product Catalog (PDF)</span>
           </a>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-8 pt-8 space-y-6">
+      <div className="mx-auto max-w-[1240px] px-3.5 sm:px-8 pt-5 sm:pt-8 space-y-4 sm:space-y-6">
         {/* 5 Main Category Selector Cards */}
-        <div className="grid gap-2.5 sm:gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid gap-2 sm:gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
           {categories.map((cat, idx) => {
             const isSelected = cat.id === selectedCat?.id
             const itemCount = (cat.subCategories || []).reduce(
@@ -115,7 +116,7 @@ export function ProductsPage({
                 }}
                 className={`${
                   idx === 4 && categories.length === 5 ? 'col-span-2 sm:col-span-1' : ''
-                } rounded-2xl border p-3.5 sm:p-4 text-left transition cursor-pointer flex flex-col justify-between ${
+                } rounded-xl sm:rounded-2xl border p-3 sm:p-4 text-left transition cursor-pointer flex flex-col justify-between ${
                   isSelected
                     ? 'border-[#111111] bg-[#111111] text-white shadow-md'
                     : 'border-black/10 bg-white text-[#111111] hover:border-[#e44620]'
@@ -123,20 +124,20 @@ export function ProductsPage({
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                    className={`rounded-full px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider ${
                       isSelected ? 'bg-[#e44620] text-white' : 'bg-[#f3f2ef] text-[#5b5b58]'
                     }`}
                   >
                     {itemCount} Items
                   </span>
-                  <Layers className={`h-4 w-4 ${isSelected ? 'text-white/75' : 'text-[#5b5b58]'}`} />
+                  <Layers className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${isSelected ? 'text-white/75' : 'text-[#5b5b58]'}`} />
                 </div>
-                <div className="mt-3">
-                  <h2 className="font-display text-base sm:text-lg font-bold leading-snug">
+                <div className="mt-2 sm:mt-3">
+                  <h2 className="font-display text-sm sm:text-lg font-bold leading-snug">
                     {cat.label}
                   </h2>
                   <p
-                    className={`text-[11px] mt-1 line-clamp-2 leading-snug ${
+                    className={`text-[10px] sm:text-[11px] mt-0.5 sm:mt-1 line-clamp-1 sm:line-clamp-2 leading-snug ${
                       isSelected ? 'text-white/75' : 'text-[#5b5b58]'
                     }`}
                   >

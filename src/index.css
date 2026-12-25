@@ -69,6 +69,7 @@
   width: max-content;
   animation: glideLeft 38s linear infinite;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 .gallery-track-right {
@@ -76,10 +77,22 @@
   width: max-content;
   animation: glideRight 44s linear infinite;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 639px) {
+  .gallery-track-left {
+    animation-duration: 28s;
+  }
+  .gallery-track-right {
+    animation-duration: 32s;
+  }
 }
 
 .gallery-wrap:hover .gallery-track-left,
-.gallery-wrap:hover .gallery-track-right {
+.gallery-wrap:hover .gallery-track-right,
+.gallery-wrap:active .gallery-track-left,
+.gallery-wrap:active .gallery-track-right {
   animation-play-state: paused;
 }
 

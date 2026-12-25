@@ -5,6 +5,7 @@ import {
   ChevronDown,
   Download,
   ExternalLink,
+  MapPin,
   MessageCircle,
   Phone,
   Send,
@@ -292,9 +293,9 @@ export function ChatAssistant({ onNavigate }) {
 
   return (
     <>
-      {/* EXACT 3-BUTTON BOTTOM BAR: WhatsApp · Call · Ask AI */}
+      {/* 4-BUTTON BOTTOM BAR: WhatsApp · Call · Location · Ask AI (Responsive Mobile & Desktop) */}
       <div
-        className={`fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex items-center gap-1.5 sm:gap-2 transition-all duration-300 ${
+        className={`fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-2 right-2 sm:left-auto sm:bottom-5 sm:right-5 z-40 flex items-center justify-between sm:justify-end gap-1 sm:gap-2 transition-all duration-300 ${
           scrolling && !open
             ? 'opacity-0 translate-y-4 pointer-events-none'
             : 'opacity-95 hover:opacity-100 translate-y-0'
@@ -307,9 +308,9 @@ export function ChatAssistant({ onNavigate }) {
           rel="noreferrer"
           onClick={() => trackEvent('action', 'whatsappClicks')}
           aria-label="WhatsApp A-One Aluminium"
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#16794c]/90 px-3.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#16794c]"
+          className="inline-flex h-9 sm:h-10 shrink-0 items-center justify-center gap-1 sm:gap-1.5 rounded-full bg-[#16794c]/90 px-2.5 sm:px-3.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide sm:tracking-wider text-white whitespace-nowrap shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#16794c]"
         >
-          <MessageCircle className="h-4 w-4 shrink-0" />
+          <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
           <span>WhatsApp</span>
         </a>
 
@@ -318,20 +319,33 @@ export function ChatAssistant({ onNavigate }) {
           href={`tel:${b.mobilePhone}`}
           onClick={() => trackEvent('action', 'callClicks')}
           aria-label="Call A-One Aluminium"
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#111111]/90 px-3.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#111111]"
+          className="inline-flex h-9 sm:h-10 shrink-0 items-center justify-center gap-1 sm:gap-1.5 rounded-full bg-[#111111]/90 px-2.5 sm:px-3.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide sm:tracking-wider text-white whitespace-nowrap shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#111111]"
         >
           <Phone className="h-3.5 w-3.5 shrink-0" />
           <span>Call</span>
         </a>
 
-        {/* 3. Ask AI */}
+        {/* 3. Location */}
+        <a
+          href={b.mapsUrl}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => trackEvent('action', 'mapClicks')}
+          aria-label="Location — Open Google Maps"
+          className="inline-flex h-9 sm:h-10 shrink-0 items-center justify-center gap-1 sm:gap-1.5 rounded-full border border-black/15 bg-white/95 px-2.5 sm:px-3.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide sm:tracking-wider text-[#111111] whitespace-nowrap shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-[#e44620] hover:text-[#e44620]"
+        >
+          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#e44620]" />
+          <span>Location</span>
+        </a>
+
+        {/* 4. Ask AI */}
         <button
           type="button"
           onClick={toggleOpen}
           aria-label={open ? 'Close Ask AI' : 'Open Ask AI'}
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#e44620]/95 px-3.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#e44620]"
+          className="inline-flex h-9 sm:h-10 shrink-0 items-center justify-center gap-1 sm:gap-1.5 rounded-full bg-[#e44620]/95 px-2.5 sm:px-3.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide sm:tracking-wider text-white whitespace-nowrap shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-[#e44620]"
         >
-          {open ? <X className="h-4 w-4 shrink-0" /> : <Bot className="h-4 w-4 shrink-0" />}
+          {open ? <X className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" /> : <Bot className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />}
           <span>{open ? 'Close' : 'Ask AI'}</span>
         </button>
       </div>
