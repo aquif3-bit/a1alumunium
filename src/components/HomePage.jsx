@@ -35,6 +35,12 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
     'Single & Double Head CNC Welding Machines',
   ]
   const certifications = b.certifications || []
+  const [selectedCatId, setSelectedCatId] = useState(categories[0]?.id || 'profile')
+  const selectedCatIdx = Math.max(
+    0,
+    categories.findIndex((c) => c.id === selectedCatId)
+  )
+  const selectedCat = categories[selectedCatIdx] || categories[0]
 
   const mapGalleryToTarget = (catText = '') => {
     const low = catText.toLowerCase()
@@ -66,7 +72,17 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
     (cat.subCategories || []).reduce((acc, s) => acc + (s.items?.length || 0), 0)
 
   const getCategoryCover = (cat) =>
-    cat.coverImg || cat.subCategories?.[0]?.items?.[0]?.img || '/assets/photos/upvc-patio-door-hero.jpg'
+    cat.coverImg || cat.subCategories?.[0]?.items?.[0]?.img || '/assets/aluminium/alu-slimline-sliding.jpg'
+
+  const getCategoryFitClass = (cat) =>
+    cat.coverFit === 'contain'
+      ? 'object-contain bg-white p-1 sm:p-2'
+      : 'object-cover object-center'
+
+  const getShortTabName = (cat) => {
+    if (cat.id === 'machines') return 'Machines'
+    return cat.shortLabel || cat.label
+  }
 
   // Auto-shuffle spotlight order gently every 6.5s so products feel alive & dynamic
   const [shuffled, setShuffled] = useState(gallery)
@@ -130,225 +146,164 @@ export function HomePage({ onNavigatePage, onOpenCategory, onOpenMedia, onOpenCe
             </div>
           </div>
 
-          {/* Right Featured Architectural Showcase Card */}
-          <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-black/10 bg-[#111111] shadow-lg">
-              <div className="relative h-[200px] sm:h-[340px] w-full overflow-hidden">
-                <img
-                  src="/assets/photos/upvc-patio-door-hero.jpg"
-                  alt="A-1 Almino Architectural uPVC & Aluminium Systems"
-                  className="h-full w-full object-cover opacity-85"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/30 to-transparent" />
-                <div className="absolute left-3 right-3 top-3 sm:left-4 sm:right-4 sm:top-4 flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 sm:px-3 py-0.5 sm:py-1 font-mono-tech text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#111111]">
-                    <ShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#16794c]" />
-                    <span>{b.isoStandard}</span>
-                  </span>
-                  <span className="rounded-full bg-[#e44620] px-2.5 sm:px-3 py-0.5 sm:py-1 font-mono-tech text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white">
-                    TM {b.trademarkNo}
-                  </span>
-                </div>
-                <div className="absolute bottom-3 left-3.5 right-3.5 sm:bottom-4 sm:left-5 sm:right-5 flex items-end justify-between gap-2 text-white">
-                  <div className="min-w-0">
-                    <div className="font-mono-tech text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-white/70 truncate">
-                      Architectural Systems · Ranchi
-                    </div>
-                    <div className="font-display text-base sm:text-2xl font-bold leading-tight mt-0.5 truncate">
-                      {b.brandName} Complete Range
-                    </div>
-                  </div>
-                  <a
-                    href="#product-categories"
-                    className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#111111] whitespace-nowrap hover:bg-[#e44620] hover:text-white transition"
-                  >
-                    <span>5 Categories</span>
-                    <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                  </a>
-                </div>
-              </div>
-              <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-[#181817] text-center text-white">
-                <div className="px-2 py-2.5 sm:px-3 sm:py-3.5">
-                  <div className="font-display text-base sm:text-xl font-bold text-white">5</div>
-                  <div className="text-[9px] sm:text-[10px] font-medium uppercase tracking-wider text-white/60">
-                    Categories
-                  </div>
-                </div>
-                <div className="px-2 py-2.5 sm:px-3 sm:py-3.5">
-                  <div className="font-display text-base sm:text-xl font-bold text-[#e44620]">₹55+</div>
-                  <div className="text-[9px] sm:text-[10px] font-medium uppercase tracking-wider text-white/60">
-                    ACP / sq.ft
-                  </div>
-                </div>
-                <div className="px-2 py-2.5 sm:px-3 sm:py-3.5">
-                  <div className="font-display text-base sm:text-xl font-bold text-white">6063</div>
-                  <div className="text-[9px] sm:text-[10px] font-medium uppercase tracking-wider text-white/60">
-                    Alloy Grade
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. SECTION - 2: 5 REDESIGNED PRODUCT CATEGORY BOXES (ALL LINKED TO PRODUCT CATEGORY) */}
-      <section
-        id="product-categories"
-        data-track-section="Section 2 - 5 Product Categories"
-        className="py-7 sm:py-16 px-3.5 sm:px-8 bg-[#f3f2ef] border-b border-black/10"
-      >
-        <div className="mx-auto max-w-[1240px] space-y-4 sm:space-y-8">
-          <div className="flex flex-wrap items-end justify-between gap-2.5 sm:gap-4">
-            <div className="space-y-1 sm:space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#e44620]">
+          {/* Right Main Visual: Browse By Product Categories (5 Cards in 1 Line + Enlarged Interactive Preview) */}
+          <div id="product-categories" data-track-section="Browse By Product Categories" className="lg:col-span-6 space-y-2.5 sm:space-y-3 min-w-0">
+            <div className="flex items-center justify-between gap-2 px-0.5">
+              <div className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#e44620]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#e44620]" />
-                <span>Section 02 · Product Categories</span>
+                <span>Browse By Product Categories</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#111111]">
-                Browse By Product Category
-              </h2>
-              <p className="text-xs sm:text-sm text-[#5b5b58] max-w-2xl leading-snug sm:leading-relaxed">
-                Select any box to open its catalog or jump directly to UPVC, AL, Exterior, or Interior.
-              </p>
+              <span className="font-mono-tech text-[9px] sm:text-[10px] uppercase tracking-wider text-[#5b5b58] whitespace-nowrap">
+                Tap Preview → Open
+              </span>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigatePage?.('products')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white px-3.5 sm:px-5 py-2 sm:py-2.5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.1em] text-[#111111] whitespace-nowrap hover:border-[#e44620] hover:text-[#e44620] transition cursor-pointer"
-            >
-              <span>View All Categories</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-
-          {/* 5 Linked Boxes — Crisp 2-on-top + 3-below Bento Grid on Desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-5">
-            {categories.map((cat, idx) => {
-              const isSplit = cat.hasSplit !== false
-              const itemCount = getCategoryItemCount(cat)
-              const coverImg = getCategoryCover(cat)
-              const spanClass =
-                idx < 2
-                  ? 'lg:col-span-3'
-                  : idx === 4
-                  ? 'sm:col-span-2 lg:col-span-2'
-                  : 'lg:col-span-2'
-
-              return (
-                <div
-                  key={cat.id}
-                  onClick={() => {
-                    trackEvent('category', cat.label)
-                    onOpenCategory?.(cat.id, 'all')
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      trackEvent('category', cat.label)
-                      onOpenCategory?.(cat.id, 'all')
-                    }
-                  }}
-                  className={`${spanClass} group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-black/10 bg-white shadow-xs hover:shadow-xl hover:border-[#e44620] transition-all duration-300 cursor-pointer flex flex-col`}
-                >
-                  {/* Visual Banner */}
-                  <div className={`relative w-full overflow-hidden bg-[#111111] ${idx < 2 ? 'h-40 sm:h-56' : 'h-36 sm:h-48'}`}>
-                    <img
-                      src={coverImg}
-                      alt={cat.label}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-95"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/80 via-[#111111]/20 to-transparent" />
-
-                    <div className="absolute left-3 right-3 top-3 sm:left-4 sm:right-4 sm:top-4 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center justify-center rounded-full bg-[#111111]/90 px-2.5 sm:px-3 py-0.5 sm:py-1 font-mono-tech text-[10px] sm:text-[11px] font-bold text-white backdrop-blur-xs">
+            {/* 5 Small Category Cards Placed in ONE Single Horizontal Line */}
+            <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
+              {categories.slice(0, 5).map((cat, idx) => {
+                const isActive = cat.id === selectedCat?.id
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      if (isActive) {
+                        trackEvent('category', cat.label)
+                        onOpenCategory?.(cat.id, 'all')
+                      } else {
+                        setSelectedCatId(cat.id)
+                      }
+                    }}
+                    aria-pressed={isActive}
+                    className={`group rounded-xl sm:rounded-2xl border p-1 sm:p-1.5 text-center transition-all cursor-pointer flex flex-col items-center gap-1 sm:gap-1.5 min-w-0 ${
+                      isActive
+                        ? 'border-[#e44620] bg-[#111111] text-white ring-2 ring-[#e44620]/30 shadow-md -translate-y-0.5'
+                        : 'border-black/10 bg-[#f3f2ef] text-[#111111] hover:border-[#e44620]/60 hover:bg-white shadow-xs'
+                    }`}
+                  >
+                    <div className="relative w-full aspect-square overflow-hidden rounded-lg sm:rounded-xl bg-white border border-black/5">
+                      <img
+                        src={getCategoryCover(cat)}
+                        alt={cat.label}
+                        className={`h-full w-full transition-transform duration-300 group-hover:scale-105 ${getCategoryFitClass(cat)}`}
+                      />
+                      <span
+                        className={`absolute left-1 top-1 rounded-full px-1 py-px font-mono-tech text-[7px] sm:text-[8px] font-bold leading-none ${
+                          isActive ? 'bg-[#e44620] text-white' : 'bg-[#111111]/80 text-white'
+                        }`}
+                      >
                         0{idx + 1}
                       </span>
-                      <span className="rounded-full bg-white/95 px-2.5 sm:px-3 py-0.5 sm:py-1 font-mono-tech text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#111111] shadow-xs">
-                        {itemCount} Items
-                      </span>
                     </div>
+                    <span className="w-full truncate text-[9px] min-[400px]:text-[10px] sm:text-[11px] font-bold leading-tight px-0.5 pb-0.5">
+                      {getShortTabName(cat)}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
 
-                    <div className="absolute bottom-2.5 left-3 right-3 sm:bottom-3.5 sm:left-4 sm:right-4 flex items-end justify-between gap-2">
-                      <span className="rounded-full bg-[#e44620] px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-white">
-                        {cat.badge || (isSplit ? cat.splitSubtitle : 'Direct')}
-                      </span>
-                      <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white text-[#111111] transition-colors group-hover:bg-[#e44620] group-hover:text-white shadow-sm">
-                        <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform group-hover:translate-x-0.5" />
-                      </span>
-                    </div>
+            {/* Enlarged Selected Category Preview Image — Click to Navigate to That Category */}
+            {selectedCat && (
+              <div
+                onClick={() => {
+                  trackEvent('category', selectedCat.label)
+                  onOpenCategory?.(selectedCat.id, 'all')
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    trackEvent('category', selectedCat.label)
+                    onOpenCategory?.(selectedCat.id, 'all')
+                  }
+                }}
+                className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-black/10 bg-white shadow-md hover:shadow-xl hover:border-[#e44620] transition-all cursor-pointer"
+              >
+                <div
+                  className={`relative h-[195px] sm:h-[260px] w-full overflow-hidden ${
+                    selectedCat.coverFit === 'contain' ? 'bg-white' : 'bg-[#111111]'
+                  }`}
+                >
+                  <img
+                    key={selectedCat.id}
+                    src={getCategoryCover(selectedCat)}
+                    alt={selectedCat.label}
+                    className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                      selectedCat.coverFit === 'contain'
+                        ? 'object-contain p-3 sm:p-4'
+                        : 'object-cover object-center'
+                    }`}
+                  />
+                  <div
+                    className={`absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t pointer-events-none ${
+                      selectedCat.coverFit === 'contain'
+                        ? 'from-black/55 via-black/15 to-transparent'
+                        : 'from-[#111111]/80 via-[#111111]/25 to-transparent'
+                    }`}
+                  />
+                  <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#111111]/90 px-2.5 py-0.5 font-mono-tech text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-xs">
+                      0{selectedCatIdx + 1} · {selectedCat.badge}
+                    </span>
+                    <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono-tech text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#111111] shadow-xs">
+                      {getCategoryItemCount(selectedCat)} Items
+                    </span>
                   </div>
-
-                  {/* Box Title, Linked Category Label & Direct Sub-Type Chips */}
-                  <div className="p-3.5 sm:p-6 flex-1 flex flex-col justify-between gap-2.5 sm:gap-4">
-                    <div className="space-y-1">
-                      <h3 className="font-display text-lg sm:text-2xl font-bold text-[#111111] group-hover:text-[#e44620] transition-colors leading-tight">
-                        {cat.shortLabel || cat.label}
-                        {isSplit && (
-                          <span className="text-[#5b5b58] font-medium text-sm sm:text-lg">
-                            {' '}— {cat.splitSubtitle || cat.badge}
-                          </span>
-                        )}
-                      </h3>
-                      <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.05em] text-[#16794c] truncate">
-                        {cat.label}
-                      </p>
-                      <p className="text-[11px] sm:text-sm text-[#5b5b58] line-clamp-2 leading-snug sm:leading-relaxed">
-                        {cat.subtitle}
-                      </p>
+                  <div className="absolute bottom-2.5 left-3 right-3 flex items-end justify-between gap-2 text-white">
+                    <div className="min-w-0">
+                      <div className="font-display text-base sm:text-xl font-bold leading-tight truncate drop-shadow-xs">
+                        {selectedCat.label}
+                      </div>
                     </div>
-
-                    <div className="flex items-center justify-between gap-2 border-t border-black/10 pt-2.5 sm:pt-3.5">
-                      {isSplit ? (
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {(cat.splitOptions || []).map((optKey) => {
-                            const meta = SPLIT_META[optKey] || {
-                              label: optKey,
-                              chip: 'hover:bg-[#111111] hover:text-white hover:border-[#111111]',
-                            }
-                            return (
-                              <button
-                                key={optKey}
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation()
-                                  trackEvent('category', `${cat.shortLabel} - ${meta.label}`)
-                                  onOpenCategory?.(cat.id, optKey)
-                                }}
-                                className={`rounded-full border border-black/15 bg-[#fafaf9] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#111111] transition cursor-pointer ${meta.chip}`}
-                              >
-                                {meta.label}
-                              </button>
-                            )
-                          })}
-                        </div>
-                      ) : (
-                        <span className="rounded-full border border-black/10 bg-[#fafaf9] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#5b5b58]">
-                          Welders &amp; Tools
-                        </span>
-                      )}
-
-                      <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#111111] whitespace-nowrap group-hover:text-[#e44620] transition-colors">
-                        <span>Open</span>
-                        <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                      </span>
-                    </div>
+                    <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#e44620] px-3 py-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white whitespace-nowrap shadow-sm group-hover:bg-[#111111] transition-colors">
+                      <span>Open Category</span>
+                      <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                    </span>
                   </div>
                 </div>
-              )
-            })}
+
+                {/* Concise Subtitle & Direct Sub-Type Chips */}
+                <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 border-t border-black/10 bg-[#fafaf9] flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[11px] sm:text-xs text-[#5b5b58] line-clamp-1 flex-1 min-w-0">
+                    {selectedCat.subtitle}
+                  </p>
+                  {selectedCat.hasSplit !== false && (selectedCat.splitOptions || []).length > 0 && (
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {selectedCat.splitOptions.map((optKey) => {
+                        const meta = SPLIT_META[optKey] || {
+                          label: optKey,
+                          chip: 'hover:bg-[#111111] hover:text-white hover:border-[#111111]',
+                        }
+                        return (
+                          <button
+                            key={optKey}
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              trackEvent('category', `${selectedCat.shortLabel} - ${meta.label}`)
+                              onOpenCategory?.(selectedCat.id, optKey)
+                            }}
+                            className={`rounded-full border border-black/15 bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#111111] transition cursor-pointer ${meta.chip}`}
+                          >
+                            {meta.label}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* 3. AUTO-MOVING & AUTO-SHUFFLING PRODUCT GALLERY */}
+      {/* 2. AUTO-MOVING & AUTO-SHUFFLING PRODUCT GALLERY */}
       <section
         data-track-section="Running Product Gallery"
-        className="gallery-wrap py-7 sm:py-14 bg-[#fafaf9] border-b border-black/10 overflow-hidden"
+        className="gallery-wrap py-7 sm:py-14 bg-[#f3f2ef] border-b border-black/10 overflow-hidden"
       >
         <div className="mx-auto max-w-[1240px] px-3.5 sm:px-8 mb-4 sm:mb-6 flex flex-wrap items-end justify-between gap-2.5 sm:gap-4">
           <div>
