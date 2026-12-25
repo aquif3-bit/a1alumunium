@@ -284,7 +284,9 @@ export function ProductsPage({
                           src={item.img}
                           alt={item.name}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                            item.fit === 'contain' ? 'object-contain bg-white p-2' : 'object-cover'
+                          }`}
                         />
                         {layout.showProductCode !== false && (
                           <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 font-mono-tech text-[10px] font-bold text-[#111111] shadow-xs">

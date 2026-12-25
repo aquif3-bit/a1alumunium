@@ -6,8 +6,8 @@ import {
   PRODUCT_CATEGORIES,
 } from '../data/a1Data'
 
-const CMS_STORAGE_KEY = 'a1_almino_cms_v8'
-const CMS_SCHEMA_VERSION = 8
+const CMS_STORAGE_KEY = 'a1_almino_cms_v9'
+const CMS_SCHEMA_VERSION = 9
 const ANALYTICS_STORAGE_KEY = 'a1_almino_analytics_v1'
 
 export const DEFAULT_AI_CONFIG = {
